@@ -25,7 +25,7 @@ Remove the demo data again (keeps real Discord accounts and their content): `npx
 
 ## Discord sign-in, limited to The Pod
 
-1. Create an application at https://discord.com/developers/applications. Under **OAuth2**, add the redirect `http://localhost:3000/api/auth/callback/discord` (and your production URL).
+1. Create an application at https://discord.com/developers/applications. Under **OAuth2**, add the redirects `http://localhost:3000/api/auth/callback/discord` and `https://thereef.games/api/auth/callback/discord`.
 2. Put the client ID and secret in `AUTH_DISCORD_ID` / `AUTH_DISCORD_SECRET`.
 3. In Discord, enable Developer Mode, right-click The Pod, choose **Copy Server ID**, and set `POD_GUILD_ID`. Optionally set `POD_REQUIRED_ROLE_ID` to require a member role.
 4. Put your own Discord user ID in `ADMIN_DISCORD_IDS` to get the Scan review page.
@@ -61,6 +61,9 @@ Owners (and admins, below admin level) create keys for a game or a project and s
 Keys look like `POD-XXXXX-XXXXX-XXXXX-XXXXX` (100 bits). Only a SHA-256 hash is stored, so the plaintext is shown once. Redemption is atomic, so concurrent redeems can't exceed max uses, and a key can only upgrade a role, never downgrade one. Redeeming shows a preview (destination, role, limits) before you accept. Revoking a key blocks new redemptions **and** removes the access it granted, everywhere (catalog, library, downloads, key admin).
 
 ## Production notes
+
+Live address: **https://thereef.games**. In production set `AUTH_URL="https://thereef.games"` and serve over HTTPS only (Auth.js uses secure cookies on https).
+
 
 - Switch `datasource` in `prisma/schema.prisma` to `postgresql` and run the worker as its own service against the same DB and storage volume.
 - The dev SQLite database lives at `web/data/dev.db` (gitignored); `docker compose` mounts `web/data` into the scanner.
