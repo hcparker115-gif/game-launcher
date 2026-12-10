@@ -18,3 +18,8 @@ Thumbs.db
 
 # Agent scratch files
 *.b64
+
+# Large video masters/originals stay local (web encodes live in web/public/art/video)
+design/next-phase/video-masters/
+web/storage-preview/
+web/.next-preview/

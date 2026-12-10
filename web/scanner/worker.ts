@@ -24,6 +24,8 @@ import { yaraScan } from "./engines/yara";
 // Never honored in production, whatever the env says.
 const allowMissing = process.env.SCAN_ALLOW_MISSING_ENGINES === "true" && process.env.NODE_ENV !== "production";
 const STEP_ORDER = ["hash", "unpack", "clamav", "yara", "heuristics", "sandbox"] as const;
+/** Checks that run in-process and never depend on external engines. */
+const LOCAL_STEPS = ["hash", "unpack", "heuristics"] as const;
 const REQUIRED_STEPS = () =>
   ["hash", "unpack", "clamav", "yara", "heuristics", ...(process.env.SANDBOX_URL ? ["sandbox"] : [])] as string[];
 const MAX_ATTEMPTS = 5;
@@ -40,7 +42,7 @@ async function sha256File(file: string) {
   return h.digest("hex");
 }
 
-async function step(buildId: string, name: string, fn: () => Promise<StepResult>, allFindings: Finding[]) {
+async function step(buildId: string, name: string, fn: () => Promise<StepResult>, allFindings: Finding[], unavailable: Set<string>) {
   await db.scanStep.update({
     where: { buildId_name: { buildId, name } },
     data: { status: "RUNNING", startedAt: new Date(), detail: "" },
@@ -50,6 +52,8 @@ async function step(buildId: string, name: string, fn: () => Promise<StepResult>
     r = await fn();
   } catch (e) {
     if (e instanceof EngineUnavailable) {
+      // Recorded so an admin override can tell "not installed" apart from a real failure.
+      unavailable.add(name);
       r = allowMissing
         ? { status: "SKIPPED", detail: `${e.message} (allowed in dev)`, findings: [] }
         : { status: "ERROR", detail: e.message, findings: [] };
@@ -72,6 +76,7 @@ export async function scanBuild(buildId: string) {
   const work = path.join(os.tmpdir(), "pod-scan", `${build.id}-${Date.now()}`);
   const findings: Finding[] = [];
   const results: StepResult[] = [];
+  const unavailable = new Set<string>();
 
   await db.scanFinding.deleteMany({ where: { buildId } });
   await db.scanStep.updateMany({ where: { buildId }, data: { status: "PENDING", detail: "", startedAt: null, finishedAt: null } });
@@ -84,7 +89,7 @@ export async function scanBuild(buildId: string) {
           return { status: "FAILED", detail: "File changed since upload", findings: [{ engine: "hash", severity: "MALICIOUS", rule: "integrity.mismatch", detail: h }] };
         }
         return { status: "PASSED", detail: h, findings: [] };
-      }, findings),
+      }, findings, unavailable),
     );
 
     let tree = { root: file, files: [file] };
@@ -98,13 +103,13 @@ export async function scanBuild(buildId: string) {
           detail: `${u.magic} · ${u.files} file(s) · ${(u.bytes / 1048576).toFixed(1)} MB unpacked`,
           findings: u.findings,
         };
-      }, findings),
+      }, findings, unavailable),
     );
 
-    results.push(await step(build.id, "clamav", () => clamavScan(file, build.fileName), findings));
-    results.push(await step(build.id, "yara", () => yaraScan(tree.root, tree.root), findings));
-    results.push(await step(build.id, "heuristics", () => heuristicsScan(tree.files, tree.root), findings));
-    results.push(await step(build.id, "sandbox", () => sandboxScan(file, build.fileName), findings));
+    results.push(await step(build.id, "clamav", () => clamavScan(file, build.fileName), findings, unavailable));
+    results.push(await step(build.id, "yara", () => yaraScan(tree.root, tree.root), findings, unavailable));
+    results.push(await step(build.id, "heuristics", () => heuristicsScan(tree.files, tree.root), findings, unavailable));
+    results.push(await step(build.id, "sandbox", () => sandboxScan(file, build.fileName), findings, unavailable));
   } catch (e) {
     // Anything unexpected (e.g. the file vanished) must never fall through to CLEAN.
     log(buildId, "pipeline crashed", e);
@@ -126,7 +131,16 @@ export async function scanBuild(buildId: string) {
   const blocked = findings.some((f) => BLOCKING.includes(f.severity));
   const allPassed = required.every((n) => byName.get(n)?.status === "PASSED");
   const devOk = allowMissing && required.every((n) => ["PASSED", "SKIPPED"].includes(byName.get(n)?.status ?? ""));
-  const verdict = blocked ? "QUARANTINED" : allPassed || devOk ? "CLEAN" : "ERROR";
+  // Site-admin override for missing engines: the built-in checks must still pass
+  // and nothing may be flagged. Each external engine must have passed, be missing
+  // (not installed), or be the optional sandbox with none configured. Any other
+  // error (bad reply, crash, timeout) still blocks the build.
+  const overrideOk = !!build.scanOverrideAt && LOCAL_STEPS.every((n) => byName.get(n)?.status === "PASSED")
+    && STEP_ORDER.filter((n) => !(LOCAL_STEPS as readonly string[]).includes(n)).every((n) => {
+      const st = byName.get(n)?.status;
+      return st === "PASSED" || (st === "ERROR" && unavailable.has(n)) || (n === "sandbox" && st === "SKIPPED" && !process.env.SANDBOX_URL);
+    });
+  const verdict = blocked ? "QUARANTINED" : allPassed || devOk || overrideOk ? "CLEAN" : "ERROR";
   // Fail closed: a rescan that errors locks the build too. ERROR builds are retried automatically.
 
   // Move the file to match the verdict.

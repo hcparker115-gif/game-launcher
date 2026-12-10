@@ -5,6 +5,8 @@ import { hashKey } from "@/lib/access-core";
 import { roleAtLeast, type KeyRole, type Role } from "@/lib/domain";
 
 type Target = { gameId: string } | { projectId: string };
+/** db, or a transaction client (so checks can run inside db.$transaction). */
+export type Tx = Parameters<Parameters<typeof db.$transaction>[0]>[0];
 
 function targetWhere(t: Target) {
   return "gameId" in t ? { gameId: t.gameId } : { projectId: t.projectId };
@@ -16,21 +18,21 @@ function targetWhere(t: Target) {
  * expired when the key was created with accessExpiresWithKey.
  * A game also inherits roles from the project it belongs to.
  */
-export async function getRole(userId: string, t: Target): Promise<{ role: Role; keyId: string | null } | null> {
+export async function getRole(userId: string, t: Target, client: Tx = db): Promise<{ role: Role; keyId: string | null } | null> {
   if ("gameId" in t) {
-    const game = await db.game.findUnique({ where: { id: t.gameId }, select: { ownerId: true, projectId: true } });
+    const game = await client.game.findUnique({ where: { id: t.gameId }, select: { ownerId: true, projectId: true } });
     if (!game) return null;
     if (game.ownerId === userId) return { role: "OWNER", keyId: null };
     // A game role and an inherited project role can both apply; the higher one wins.
-    const direct = await membershipRole(userId, t);
-    const inherited = game.projectId ? await getRole(userId, { projectId: game.projectId }) : null;
+    const direct = await membershipRole(userId, t, client);
+    const inherited = game.projectId ? await getRole(userId, { projectId: game.projectId }, client) : null;
     if (direct && inherited) return roleAtLeast(direct.role, inherited.role) ? direct : inherited;
     return direct ?? inherited;
   }
-  const project = await db.project.findUnique({ where: { id: t.projectId }, select: { ownerId: true } });
+  const project = await client.project.findUnique({ where: { id: t.projectId }, select: { ownerId: true } });
   if (!project) return null;
   if (project.ownerId === userId) return { role: "OWNER", keyId: null };
-  return membershipRole(userId, t);
+  return membershipRole(userId, t, client);
 }
 
 /**
@@ -57,8 +59,8 @@ export function isGrantActive(key: { revokedAt: Date | null; accessExpiresWithKe
   return !(key.accessExpiresWithKey && key.expiresAt && key.expiresAt < new Date());
 }
 
-async function membershipRole(userId: string, t: Target) {
-  const m = await db.membership.findFirst({
+async function membershipRole(userId: string, t: Target, client: Tx = db) {
+  const m = await client.membership.findFirst({
     where: { userId, ...targetWhere(t) },
     include: { key: true },
   });
@@ -102,6 +104,10 @@ export async function createKey(creatorId: string, t: Target, terms: KeyTerms) {
   if (!mine || !roleAtLeast(mine.role, "ADMIN")) throw new Error("Only admins and owners can create keys.");
   // Admins can't mint keys that outrank themselves.
   if (mine.role !== "OWNER" && terms.role === "ADMIN") throw new Error("Only the owner can hand out admin keys.");
+  if ("gameId" in t) {
+    const g = await db.game.findUnique({ where: { id: t.gameId }, select: { takenDownAt: true } });
+    if (g?.takenDownAt) throw new Error("Staff took this game down. New keys can't be made until it's restored.");
+  }
 
   const code = randomCode();
   const key = await db.accessKey.create({
@@ -132,6 +138,11 @@ export async function redeemKey(userId: string, code: string) {
     if (key.revokedAt) throw new KeyError("That key was revoked by its owner.");
     if (key.expiresAt && key.expiresAt < new Date()) throw new KeyError("That key has expired.");
     const target: Target = key.gameId ? { gameId: key.gameId } : { projectId: key.projectId! };
+    // Checked before a use is spent: keys to a game staff took down don't work.
+    if (key.gameId) {
+      const g = await tx.game.findUnique({ where: { id: key.gameId }, select: { takenDownAt: true } });
+      if (!g || g.takenDownAt) throw new KeyError("That game was taken down by Reef staff. The key can't be used right now.");
+    }
 
     const already = await tx.keyRedemption.findUnique({ where: { keyId_userId: { keyId: key.id, userId } } });
     if (already) throw new KeyError("You already redeemed this key.");
@@ -170,10 +181,11 @@ export async function redeemKey(userId: string, code: string) {
 export async function previewKey(userId: string, code: string) {
   const key = await db.accessKey.findUnique({
     where: { codeHash: hashKey(code) },
-    include: { game: { select: { title: true } }, project: { select: { name: true } } },
+    include: { game: { select: { title: true, takenDownAt: true } }, project: { select: { name: true } } },
   });
   if (!key) throw new KeyError("That key doesn't exist.");
   if (key.revokedAt) throw new KeyError("That key was revoked by its owner.");
+  if (key.game?.takenDownAt) throw new KeyError("That game was taken down by Reef staff. The key can't be used right now.");
   if (key.expiresAt && key.expiresAt < new Date()) throw new KeyError("That key has expired.");
   if (key.maxUses != null && key.uses >= key.maxUses) throw new KeyError("That key has no uses left.");
   const mine = await db.keyRedemption.findUnique({ where: { keyId_userId: { keyId: key.id, userId } } });

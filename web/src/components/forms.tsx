@@ -39,7 +39,10 @@ export function NewGameForm({ projects }: { projects: { id: string; name: string
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="field"><label htmlFor="repoUrl">GitHub repo (optional)</label><input id="repoUrl" name="repoUrl" type="url" className="input" placeholder="https://github.com/…" /></div>
-        <div className="field"><label htmlFor="coverUrl">Cover image URL (optional)</label><input id="coverUrl" name="coverUrl" type="url" className="input" placeholder="https://…" /></div>
+        <div className="field">
+          <span className="label">Thumbnail and artwork</span>
+          <p className="hint mt-1">On the next step you can upload a thumbnail, banner and side banner (a mod checks them first), or pick Reef art.</p>
+        </div>
       </div>
       <fieldset className="field">
         <legend className="label mb-2">Who can see it once published?</legend>

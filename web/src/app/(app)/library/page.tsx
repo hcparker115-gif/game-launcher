@@ -11,7 +11,7 @@ export default async function LibraryPage() {
   const user = await requireUser();
   const { games, projects } = await myStuff(user.id);
   const downloaded = await db.download.findMany({
-    where: { userId: user.id },
+    where: { userId: user.id, build: { game: { takenDownAt: null } } },
     distinct: ["buildId"],
     orderBy: { createdAt: "desc" },
     take: 12,
@@ -37,7 +37,7 @@ export default async function LibraryPage() {
                 {played.map((d) => <GameCard key={d.id} game={d.build.game} scan={d.build.scanStatus} />)}
               </div>
             ) : (
-              <EmptyState title="Nothing downloaded yet"><Link className="link" href="/store">Find something to play</Link></EmptyState>
+              <EmptyState title="Your berth is empty" art="empty-library"><p>Games you download land here.</p><Link className="btn btn-primary mt-5" href="/store"><Icon name="compass" /> Find something to play</Link></EmptyState>
             )}
           </section>
           <section>
@@ -75,7 +75,7 @@ export default async function LibraryPage() {
             <ul className="mt-3">
               {activity.map((a) => (
                 <li key={a.id} className="row-line flex gap-3 py-3 text-sm">
-                  <Avatar name={a.actor.name} size={28} />
+                  <Avatar name={a.actor.name} image={a.actor.image} size={28} />
                   <div className="min-w-0">
                     <p><strong>{a.actor.name}</strong> {a.summary}</p>
                     <p className="mono mt-0.5 text-xs text-muted">

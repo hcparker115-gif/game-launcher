@@ -61,7 +61,7 @@ export function Chat({ projectId, channel, channels, tab, me, messages }: {
           <li key={m.id} className="flex gap-3">
             <Avatar name={m.author} size={30} />
             <div className="min-w-0">
-              <p className="text-sm"><strong>{m.author}</strong> <time className="mono ml-1 text-xs text-muted">{new Date(m.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</time></p>
+              <p className="text-sm"><strong>{m.author}</strong> <time dateTime={new Date(m.at).toISOString()} suppressHydrationWarning className="mono ml-1 text-xs text-muted">{new Date(m.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</time></p>
               <p className="mt-0.5 text-sm whitespace-pre-wrap break-words">{m.body}</p>
             </div>
           </li>

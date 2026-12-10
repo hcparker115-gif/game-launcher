@@ -19,7 +19,9 @@ export function PublishButton({
 }) {
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  const [sent, setSent] = useState(false);
   const reason = disabledReason ?? (buildId ? null : "No clean build yet.");
+  if (sent) return <span className="pill badge-pending">Sent for admin review</span>;
   return (
     <span className="flex flex-wrap items-center gap-2">
       {reason || error ? <span className="text-xs text-warning">{error ?? reason}</span> : null}
@@ -31,10 +33,11 @@ export function PublishButton({
             if (!buildId) return;
             const r = await publishGame(gameId, buildId);
             if (r.error) setError(r.error);
+            else if (r.pendingReview) setSent(true);
           })
         }
       >
-        <Icon name="check" size={14} /> {pending ? "Publishing…" : label}
+        <Icon name="check" size={14} /> {pending ? "Sending…" : label}
       </button>
     </span>
   );

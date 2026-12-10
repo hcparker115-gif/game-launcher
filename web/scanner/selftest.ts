@@ -98,6 +98,9 @@ async function main() {
   });
   await db.build.deleteMany({ where: { gameId: game.id } });
 
+  // --override: simulate a site admin allowing every build with engines missing.
+  // Clean files must still come out CLEAN, hostile ones must still be blocked.
+  const override = process.argv.includes("--override");
   const ids: string[] = [];
   for (const c of CASES) {
     const abs = path.join(QUARANTINE_DIR, `selftest-${ids.length}.bin`);
@@ -106,7 +109,7 @@ async function main() {
       data: {
         gameId: game.id, version: "0.0." + ids.length, fileName: c.file, sizeBytes: c.data.length,
         sha256: createHash("sha256").update(c.data).digest("hex"), storagePath: storageKey("quarantine", abs),
-        uploaderId: user.id, steps: { create: SCAN_STEPS.map((name, order) => ({ name, order })) },
+        uploaderId: user.id, ...(override ? { scanOverrideAt: new Date(), scanOverrideById: user.id } : {}), steps: { create: SCAN_STEPS.map((name, order) => ({ name, order })) },
       },
     });
     ids.push(b.id);
@@ -117,7 +120,9 @@ async function main() {
   let failed = 0;
   for (const [i, c] of CASES.entries()) {
     const b = await db.build.findUniqueOrThrow({ where: { id: ids[i] }, include: { findings: true } });
-    const ok = b.scanStatus === c.expect;
+    // With an override, a hostile file that only the missing engines could catch
+    // may end in ERROR (still locked) — but it must never be CLEAN.
+    const ok = override && c.expect === "QUARANTINED" ? b.scanStatus !== "CLEAN" : b.scanStatus === c.expect;
     if (!ok) failed++;
     const rules = b.findings.filter((f) => f.severity !== "INFO").map((f) => `${f.severity}:${f.rule}`).join(", ");
     console.log(`${ok ? "PASS" : "FAIL"}  ${c.name.padEnd(24)} ${b.scanStatus.padEnd(12)} ${rules}`);

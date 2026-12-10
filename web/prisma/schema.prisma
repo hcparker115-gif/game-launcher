@@ -22,8 +22,19 @@ model User {
   discordId     String?   @unique
   // Last time we confirmed this user is still in The Pod guild.
   podVerifiedAt DateTime?
-  isAdmin       Boolean   @default(false)
+  // Site staff. enum: OWNER | ADMIN | MOD (null = member).
+  // OWNER comes only from OWNER_DISCORD_IDS / ADMIN_DISCORD_IDS in the server env.
+  siteRole      String?
   bannedAt      DateTime?
+  banReason     String    @default("")
+  bannedById    String?
+  lastSeenAt    DateTime?
+  /// Bumped on suspension; sign-in cookies carrying an older value stop working.
+  sessionVersion Int      @default(0)
+  // Approved profile artwork (Artwork ids). Only ever set by an approval.
+  bannerArtId   String?
+  sideArtId     String?
+  avatarArtId   String?
   createdAt     DateTime  @default(now())
 
   accounts     Account[]
@@ -38,6 +49,8 @@ model User {
   messages     Message[]
   tasks        Task[]
   activities   Activity[]
+  artUploads   Artwork[]       @relation("ArtUploader")
+  profileArt   Artwork[]       @relation("ProfileArt")
 }
 
 model Account {
@@ -83,6 +96,17 @@ model Game {
   tagline     String   @default("")
   description String   @default("")
   coverUrl    String?
+  // Optional looping clip that plays over the cover on hover (Reef art library).
+  coverVideoUrl String?
+  // Set by site admins to pin the game to the top of Discover.
+  featuredAt  DateTime?
+  // Set when staff take a game down; the reason is shown to its team.
+  takenDownAt     DateTime?
+  takedownReason  String   @default("")
+  // Approved custom artwork (Artwork ids). Only ever set by a staff approval.
+  thumbArtId      String?
+  bannerArtId     String?
+  sideArtId       String?
   // JSON string[]: AI tools used to build the game.
   aiTools     String   @default("[]")
   // JSON string[]
@@ -95,6 +119,12 @@ model Game {
   // The exact build an admin promoted as the public release. Contributors can
   // upload candidates, but only this build is downloadable by non-testers.
   releasedBuildId String?
+  // A clean build the game's admins asked to release. It only goes live once a
+  // site admin approves it (manual review). Null = nothing waiting.
+  pendingBuildId     String?
+  reviewRequestedAt  DateTime?
+  // Last reviewer note (e.g. why a request was sent back).
+  reviewNote         String    @default("")
   ownerId     String
   owner       User     @relation("GameOwner", fields: [ownerId], references: [id])
   projectId   String?
@@ -106,6 +136,7 @@ model Game {
   members     Membership[]
   keys        AccessKey[]
   activities  Activity[]
+  artwork     Artwork[]
 }
 
 model Build {
@@ -126,6 +157,14 @@ model Build {
   // Last time every required engine positively passed this exact file.
   lastVerifiedAt DateTime?
   scanAttempts   Int       @default(0)
+  // Set when a site admin manually approved this exact build for release.
+  approvedAt     DateTime?
+  approvedById   String?
+  // A site admin allowed this build although some scan engines were unavailable
+  // (e.g. ClamAV/YARA not installed). The built-in checks must still pass, and
+  // any real detection still quarantines it.
+  scanOverrideAt   DateTime?
+  scanOverrideById String?
   uploaderId  String
   uploader    User     @relation(fields: [uploaderId], references: [id])
   createdAt   DateTime @default(now())
@@ -291,6 +330,14 @@ model Task {
   createdAt  DateTime @default(now())
 }
 
+// Small key/value store for site-wide settings (e.g. the announcement banner).
+model SiteSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+  updatedById String?
+}
+
 model Activity {
   id        String   @id @default(cuid())
   actorId   String
@@ -304,4 +351,39 @@ model Activity {
   createdAt DateTime @default(now())
 
   @@index([createdAt])
+}
+
+// ---------- Custom artwork ----------
+
+// Images members upload for a game (thumbnail, banner, sidebar) or their own
+// profile (banner, sidebar). Every upload is decoded and re-encoded to WebP at
+// fixed sizes (the original bytes are never stored or served), and it stays
+// hidden from everyone else until a mod or admin approves it.
+model Artwork {
+  id            String    @id @default(cuid())
+  // enum: THUMBNAIL | BANNER | SIDEBAR | AVATAR (profiles only)
+  kind          String
+  // Exactly one target: a game, or a member's profile.
+  gameId        String?
+  game          Game?     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  profileUserId String?
+  profileUser   User?     @relation("ProfileArt", fields: [profileUserId], references: [id], onDelete: Cascade)
+  uploaderId    String
+  uploader      User      @relation("ArtUploader", fields: [uploaderId], references: [id], onDelete: Cascade)
+  // enum: PENDING | APPROVED | REJECTED | REPLACED | REMOVED
+  status        String    @default("PENDING")
+  // JSON number[]: widths stored on disk as artwork/<id>-<w>.webp
+  widths        String    @default("[]")
+  width         Int
+  height        Int
+  // sha256 of the uploaded original (for spotting repeat uploads of rejected art).
+  sha256        String
+  reviewNote    String    @default("")
+  reviewedById  String?
+  reviewedAt    DateTime?
+  createdAt     DateTime  @default(now())
+
+  @@index([status, createdAt])
+  @@index([gameId, kind, status])
+  @@index([profileUserId, kind, status])
 }

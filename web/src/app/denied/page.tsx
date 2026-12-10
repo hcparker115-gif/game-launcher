@@ -17,6 +17,10 @@ const REASONS: Record<string, { title: string; body: string }> = {
     title: "Sign-in isn't set up",
     body: "The site owner still needs to set POD_GUILD_ID. Nobody can sign in until then.",
   },
+  banned: {
+    title: "Your access is suspended",
+    body: "Reef staff suspended this account. If you think that's a mistake, message a moderator in The Pod.",
+  },
   no_discord_app: {
     title: "Discord sign-in isn't set up",
     body: "The site owner still needs to set AUTH_DISCORD_ID and AUTH_DISCORD_SECRET (from the Discord Developer Portal) and POD_GUILD_ID, then restart the server.",
@@ -35,7 +39,7 @@ export default async function DeniedPage({ searchParams }: PageProps<"/denied">)
         <Brand />
         <div className="card card-pad mt-10">
           <span className="pill badge-quarantined"><Icon name="lock" size={13} /> Access denied</span>
-          <h1 className="display mt-4 text-5xl uppercase">{r.title}</h1>
+          <h1 className="display mt-4 text-4xl">{r.title}</h1>
           <p className="mt-4 text-muted">{r.body}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/signin" className="btn btn-primary">Try another Discord account</Link>

@@ -16,6 +16,7 @@ export async function visibleGames(userId: string) {
   const projectIds = memberships.map((m) => m.projectId).filter(Boolean) as string[];
   return db.game.findMany({
     where: {
+      takenDownAt: null,
       OR: [
         { status: "PUBLISHED", visibility: "POD" },
         { status: "PUBLISHED", id: { in: gameIds } },
@@ -23,7 +24,8 @@ export async function visibleGames(userId: string) {
       ],
     },
     include: cardInclude,
-    orderBy: { updatedAt: "desc" },
+    // Staff-featured games first, then the most recently updated.
+    orderBy: [{ featuredAt: { sort: "desc", nulls: "last" } }, { updatedAt: "desc" }],
   });
 }
 

@@ -12,6 +12,12 @@ const day = 86_400_000;
 const ago = (d: number) => new Date(Date.now() - d * day);
 
 async function main() {
+  // This wipes app tables. Never run it against a database with real Discord members.
+  const real = await db.user.count({ where: { discordId: { not: null } } });
+  if (real > 0 && !process.argv.includes("--force")) {
+    console.error(`Refusing to seed: ${real} real Discord member(s) in ${process.env.DATABASE_URL}. Point DATABASE_URL at a scratch database.`);
+    process.exit(1);
+  }
   await ensureStorage();
   for (const t of ["download", "keyRedemption", "membership", "accessKey", "scanFinding", "scanStep", "build", "message", "task", "activity", "game", "project"] as const) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -29,7 +35,7 @@ async function main() {
       db.user.upsert({
         where: { id },
         update: { name },
-        create: { id, name, email: `${name.replace(/\W/g, "")}@pod.local`, isAdmin: i === 0, podVerifiedAt: new Date() },
+        create: { id, name, email: `${name.replace(/\W/g, "")}@pod.local`, siteRole: i === 0 ? "OWNER" : i === 1 ? "MOD" : null, podVerifiedAt: new Date() },
       }),
     ),
   );
@@ -52,10 +58,10 @@ async function main() {
   });
 
   const games = [
-    { slug: "signal-drift", title: "Signal Drift", tagline: "Follow a fading radio signal across a salt desert where every frequency has a story.", ai: ["Claude", "GPT", "Suno"], tags: ["exploration", "narrative"], owner: nova, projectId: project.id, status: "PUBLISHED", cover: "/art/art0.jpg" },
-    { slug: "night-circuit", title: "Night Circuit", tagline: "Roguelite racing through neon gates on an endless turnpike.", ai: ["GPT", "Cursor"], tags: ["racing", "roguelite"], owner: kai, status: "PUBLISHED", cover: "/art/art1.jpg" },
-    { slug: "mosslight", title: "Mosslight", tagline: "Cozy botany puzzles in an overgrown greenhouse ruin.", ai: ["Claude", "Midjourney"], tags: ["puzzle", "cozy"], owner: moss, status: "PUBLISHED", cover: "/art/art2.jpg" },
-    { slug: "tidal-archive", title: "Tidal Archive", tagline: "Dive a drowned research station and recover what it was hiding.", ai: ["Claude", "ElevenLabs"], tags: ["adventure", "mystery"], owner: rin, status: "PUBLISHED", cover: "/art/art3.jpg" },
+    { slug: "the-last-lantern", title: "The Last Lantern", tagline: "Keep the citadel's beacon burning beneath a drowned sea while the wardens sleep.", ai: ["Claude", "GPT", "Suno"], tags: ["exploration", "narrative"], owner: nova, projectId: project.id, status: "PUBLISHED", cover: "art:card-last-lantern", featured: true },
+    { slug: "glasswake", title: "Glasswake", tagline: "Pilot a survey sub through collapsing ice canyons. One run, one oxygen tank.", ai: ["GPT", "Cursor"], tags: ["racing", "roguelite"], owner: kai, status: "PUBLISHED", cover: "art:card-glasswake" },
+    { slug: "cinder-relay", title: "Cinder Relay", tagline: "Carry a furnace core across a storm-lashed breakwater in a walker held together with rivets.", ai: ["Claude", "Midjourney"], tags: ["action", "salvage"], owner: moss, status: "PUBLISHED", cover: "art:card-cinder-relay" },
+    { slug: "tidal-archive", title: "Tidal Archive", tagline: "Dive a drowned research station and recover what it was hiding.", ai: ["Claude", "ElevenLabs"], tags: ["adventure", "mystery"], owner: rin, status: "PUBLISHED", cover: null },
     { slug: "ember-tactics", title: "Ember Tactics", tagline: "Grid tactics where fire spreads every turn.", ai: ["GPT", "Stable Diffusion"], tags: ["tactics", "strategy"], owner: juno, status: "DRAFT", cover: null },
   ];
 
@@ -67,6 +73,7 @@ async function main() {
         aiTools: JSON.stringify(g.ai), tags: JSON.stringify(g.tags), status: g.status,
         coverUrl: g.cover, ownerId: g.owner.id, projectId: g.projectId ?? null,
         repoUrl: `https://github.com/example/${g.slug}`,
+        featuredAt: "featured" in g && g.featured ? ago(1) : null,
         createdAt: ago(20 - games.indexOf(g) * 3),
       },
     });
@@ -100,7 +107,11 @@ async function main() {
         },
       });
       // Published games release their newest clean build.
-      if (g.status === "PUBLISHED" && !quarantined) await db.game.update({ where: { id: game.id }, data: { releasedBuildId: build.id } });
+      // Fixture releases carry an explicit staff approval, like real ones.
+      if (g.status === "PUBLISHED" && !quarantined) {
+        await db.build.update({ where: { id: build.id }, data: { approvedAt: new Date(), approvedById: "dev-nova" } });
+        await db.game.update({ where: { id: game.id }, data: { releasedBuildId: build.id } });
+      }
     }
     if (g.slug === "ember-tactics") await db.game.update({ where: { id: game.id }, data: { status: "QUARANTINED" } });
 

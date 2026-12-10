@@ -16,10 +16,12 @@ type Status = {
 
 const STEPS = ["Details", "Files", "Scan", "Publish"];
 
-export function UploadFlow({ game, lastVersion, canPublish, maxMb }: {
+export function UploadFlow({ game, lastVersion, canPublish, directRelease, maxMb }: {
   game: { id: string; slug: string; title: string; team: string; status: string };
   lastVersion: string | null;
   canPublish: boolean;
+  /** Site admins skip manual review. */
+  directRelease: boolean;
   maxMb: number;
 }) {
   const [file, setFile] = useState<File | null>(null);
@@ -29,7 +31,8 @@ export function UploadFlow({ game, lastVersion, canPublish, maxMb }: {
   const [error, setError] = useState<string | null>(null);
   const [buildId, setBuildId] = useState<string | null>(null);
   const [status, setStatus] = useState<Status | null>(null);
-  const [published, setPublished] = useState(game.status === "PUBLISHED");
+  // Outcome of publishing *this* upload (not the game's overall status).
+  const [published, setPublished] = useState<"live" | "review" | null>(null);
   const xhr = useRef<XMLHttpRequest | null>(null);
 
   const stage = !buildId ? 1 : status?.scanStatus === "CLEAN" ? 3 : 2;
@@ -125,16 +128,22 @@ export function UploadFlow({ game, lastVersion, canPublish, maxMb }: {
           {status?.scanStatus === "CLEAN" ? (
             <section className="card card-pad">
               <h2>Publish</h2>
-              {published ? (
+              {published === "live" ? (
                 <p className="mt-2 text-success">Live in the store. This version is now the download.</p>
+              ) : published === "review" ? (
+                <p className="mt-2 text-sm text-muted">Sent for review. A Reef admin checks every release by hand; it goes live as soon as they approve it.</p>
               ) : canPublish ? (
                 <>
-                  <p className="mt-2 text-sm text-muted">The build is Clean. Publishing makes v{version} the release and {game.title} visible in Discover.</p>
+                  <p className="mt-2 text-sm text-muted">
+                    The build is Clean. {directRelease
+                      ? <>Publishing makes v{version} the release and {game.title} visible in Discover.</>
+                      : <>Publishing sends v{version} to a Reef admin for manual approval before it appears in Discover.</>}
+                  </p>
                   <button className="btn btn-primary mt-4" onClick={async () => {
                     if (!buildId) return;
                     const r = await publishGame(game.id, buildId);
-                    if (r.error) setError(r.error); else setPublished(true);
-                  }}><Icon name="check" /> Publish to The Pod</button>
+                    if (r.error) setError(r.error); else setPublished(r.pendingReview ? "review" : "live");
+                  }}><Icon name="check" /> {directRelease ? "Publish to The Pod" : "Request release"}</button>
                   {error ? <p role="alert" className="mt-3 text-sm text-danger">{error}</p> : null}
                 </>
               ) : (

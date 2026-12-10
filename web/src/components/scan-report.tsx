@@ -1,5 +1,7 @@
+import { ArtImage, ArtVideo } from "@/components/art";
 import { Icon } from "@/components/icons";
 import { fmtDate, ScanBadge } from "@/components/ui";
+import { ART_WITH_VIDEO } from "@/lib/art";
 import { SCAN_STEP_LABEL, type ScanStepName } from "@/lib/domain";
 
 type Step = { name: string; status: string; detail: string };
@@ -37,8 +39,19 @@ export function ScanReport({ build, title = "Security scan report" }: { build: B
   const partial = build.scanStatus === "CLEAN" && ran.length < engines.length;
   const tone = build.scanStatus === "CLEAN" ? "var(--scan-clean)" : build.scanStatus === "QUARANTINED" ? "var(--scan-quarantined)" : "var(--scan-pending)";
 
+  const verdictArt = build.scanStatus === "CLEAN" ? "scan-clean-backdrop" : build.scanStatus === "QUARANTINED" ? "quarantine-backdrop" : null;
+
   return (
-    <section className="card card-pad border-t-[3px]" style={{ borderTopColor: tone }} aria-label={title}>
+    <section className="card overflow-hidden border-t-[3px]" style={{ borderTopColor: tone }} aria-label={title}>
+      {verdictArt ? (
+        <div className="relative aspect-[16/6] overflow-hidden">
+          <ArtImage id={verdictArt} sizes="(min-width: 1024px) 420px, 100vw" position="80% 48%" />
+          {ART_WITH_VIDEO.has(verdictArt) ? <ArtVideo id={verdictArt} position="80% 48%" /> : null}
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(16_25_37/.96)_0%,rgb(16_25_37/.55)_45%,rgb(16_25_37/0)_75%)]" />
+          <p className="display silver absolute bottom-3 left-5 text-2xl">{build.scanStatus === "CLEAN" ? "Scan passed" : "Quarantined"}</p>
+        </div>
+      ) : null}
+      <div className="card-pad">
       <div className="flex items-start justify-between gap-3">
         <h2>{title}</h2>
         <ScanBadge status={build.scanStatus} />
@@ -101,6 +114,7 @@ export function ScanReport({ build, title = "Security scan report" }: { build: B
           </ul>
         ) : null}
       </details>
+      </div>
     </section>
   );
 }

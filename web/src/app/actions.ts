@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { signIn, signOut } from "@/auth";
 import { db } from "@/lib/db";
-import { requireUser } from "@/lib/session";
+import { requireStaff, requireUser } from "@/lib/session";
 import { createKey, getRole, KeyError, previewKey, redeemKey } from "@/lib/access";
 import { KEY_ROLES, roleAtLeast, slugify } from "@/lib/domain";
 
@@ -48,7 +48,6 @@ const GameInput = z.object({
   aiTools: z.string().max(400).default(""),
   tags: z.string().max(400).default(""),
   repoUrl: z.union([z.literal(""), z.string().url().startsWith("https://")]).default(""),
-  coverUrl: z.union([z.literal(""), z.string().url().startsWith("https://")]).default(""),
   visibility: z.enum(["POD", "KEY"]).default("POD"),
   projectId: z.string().optional(),
 });
@@ -67,7 +66,7 @@ export async function createGame(_: ActionState, form: FormData): Promise<Action
     data: {
       slug, title: d.title, tagline: d.tagline, description: d.description,
       aiTools: list(d.aiTools), tags: list(d.tags),
-      repoUrl: d.repoUrl || null, coverUrl: d.coverUrl || null,
+      repoUrl: d.repoUrl || null,
       visibility: d.visibility, ownerId: user.id, projectId: d.projectId || null,
     },
   });
@@ -75,27 +74,90 @@ export async function createGame(_: ActionState, form: FormData): Promise<Action
   redirect(`/upload/${game.slug}`);
 }
 
-// Returns an error message instead of throwing: production masks thrown messages.
-/**
- * Promote one exact, Clean build to be the public release (and publish the game).
- * Only admins/owners; uploading alone never changes what players download.
- */
-export async function publishGame(gameId: string, buildId: string): Promise<{ error?: string }> {
-  const user = await requireUser({ fresh: true });
-  const r = await getRole(user.id, { gameId });
-  if (!roleAtLeast(r?.role, "ADMIN")) return { error: "Only admins can publish" };
-  const build = await db.build.findFirst({ where: { id: buildId, gameId } });
-  if (!build) return { error: "That build doesn't belong to this game" };
-  if (build.scanStatus !== "CLEAN") return { error: "Only a build that passed every scan can be released" };
-  const quarantined = await db.build.findFirst({ where: { gameId, scanStatus: "QUARANTINED" } });
-  if (quarantined) return { error: "Remove quarantined builds first" };
-  const game = await db.game.update({ where: { id: gameId }, data: { status: "PUBLISHED", releasedBuildId: build.id } });
-  await db.activity.create({ data: { actorId: user.id, gameId, kind: "game.published", summary: `released v${build.version} of ${game.title}` } });
+/** Make an approved, Clean build the live release. Callers check permissions. */
+async function releaseBuild(actorId: string, gameId: string, buildId: string, approve: boolean) {
+  const now = new Date();
+  const [, game] = await db.$transaction([
+    db.build.update({ where: { id: buildId }, data: approve ? { approvedAt: now, approvedById: actorId } : {} }),
+    db.game.update({
+      where: { id: gameId },
+      data: { status: "PUBLISHED", releasedBuildId: buildId, pendingBuildId: null, reviewRequestedAt: null, reviewNote: "" },
+      include: { builds: { where: { id: buildId }, select: { version: true } } },
+    }),
+  ]);
+  await db.activity.create({ data: { actorId, gameId, kind: "game.published", summary: `released v${game.builds[0]?.version} of ${game.title}` } });
   revalidatePath(`/games/${game.slug}`);
   revalidatePath("/store");
-  return {};
+  revalidatePath("/admin");
 }
 
+async function checkReleasable(gameId: string, buildId: string) {
+  const build = await db.build.findFirst({ where: { id: buildId, gameId } });
+  if (!build) return { error: "That build doesn't belong to this game" } as const;
+  if (build.scanStatus !== "CLEAN") return { error: "Only a build that passed every scan can be released" } as const;
+  const quarantined = await db.build.findFirst({ where: { gameId, scanStatus: "QUARANTINED" } });
+  if (quarantined) return { error: "Remove quarantined builds first" } as const;
+  return { build } as const;
+}
+
+// Returns an error message instead of throwing: production masks thrown messages.
+/**
+ * Release one exact, Clean build. Game admins/owners can only *request* it:
+ * a site admin must manually approve every build before players can download it.
+ * Site admins release directly, and re-releasing an already-approved build
+ * (e.g. rolling back) needs no second review.
+ */
+export async function publishGame(gameId: string, buildId: string): Promise<{ error?: string; pendingReview?: boolean }> {
+  const user = await requireUser({ fresh: true });
+  const r = await getRole(user.id, { gameId });
+  if (!user.isStaff && !roleAtLeast(r?.role, "ADMIN")) return { error: "Only admins can publish" };
+  const takenDown = await db.game.findUnique({ where: { id: gameId }, select: { takenDownAt: true, takedownReason: true } });
+  if (takenDown?.takenDownAt && !user.isStaff) return { error: `Staff took this game down${takenDown.takedownReason ? `: ${takenDown.takedownReason}` : ""}. Ask a mod to restore it.` };
+  const check = await checkReleasable(gameId, buildId);
+  if ("error" in check) return { error: check.error };
+  // Staff (mods and up) are the reviewers, so their releases count as approval.
+  if (user.isStaff || check.build.approvedAt) {
+    await releaseBuild(user.id, gameId, buildId, user.isStaff && !check.build.approvedAt);
+    return {};
+  }
+  const game = await db.game.update({ where: { id: gameId }, data: { pendingBuildId: buildId, reviewRequestedAt: new Date(), reviewNote: "" } });
+  await db.activity.create({ data: { actorId: user.id, gameId, kind: "game.review_requested", summary: `asked to release v${check.build.version} of ${game.title}` } });
+  revalidatePath(`/games/${game.slug}`);
+  revalidatePath("/admin");
+  return { pendingReview: true };
+}
+
+/**
+ * Staff (mods and up): approve a pending release request. `buildId` is the build
+ * the reviewer was looking at; if the request changed since, nothing happens.
+ */
+export async function approveRelease(gameId: string, buildId: string) {
+  const user = await requireStaff("MOD");
+  const game = await db.game.findUniqueOrThrow({ where: { id: gameId } });
+  if (game.pendingBuildId !== buildId) throw new Error("This request changed while you were reviewing it. Reload the review desk.");
+  const check = await checkReleasable(gameId, buildId);
+  if ("error" in check) {
+    await db.game.updateMany({ where: { id: gameId, pendingBuildId: buildId }, data: { pendingBuildId: null, reviewRequestedAt: null, reviewNote: check.error ?? "" } });
+    revalidatePath("/admin");
+    return;
+  }
+  // Claim the request atomically so a swapped or double-approved request can't slip through.
+  const { count } = await db.game.updateMany({ where: { id: gameId, pendingBuildId: buildId, takenDownAt: null }, data: { pendingBuildId: null } });
+  if (!count) throw new Error("This request changed while you were reviewing it. Reload the review desk.");
+  await releaseBuild(user.id, gameId, buildId, true);
+}
+
+/** Staff (mods and up): send a release request back with a reason. */
+export async function rejectRelease(gameId: string, buildId: string, formData: FormData) {
+  const user = await requireStaff("MOD");
+  const note = String(formData.get("note") ?? "").trim().slice(0, 500) || "Not approved.";
+  const game = await db.game.findUniqueOrThrow({ where: { id: gameId }, include: { builds: { where: { id: buildId }, select: { version: true } } } });
+  const { count } = await db.game.updateMany({ where: { id: gameId, pendingBuildId: buildId }, data: { pendingBuildId: null, reviewRequestedAt: null, reviewNote: note } });
+  if (!count) throw new Error("This request changed while you were reviewing it. Reload the review desk.");
+  await db.activity.create({ data: { actorId: user.id, gameId, kind: "game.review_rejected", summary: `sent back v${game.builds[0]?.version} of ${game.title}: ${note}` } });
+  revalidatePath(`/games/${game.slug}`);
+  revalidatePath("/admin");
+}
 export async function deleteBuild(buildId: string) {
   const user = await requireUser();
   const b = await db.build.findUniqueOrThrow({ where: { id: buildId }, include: { game: true } });
@@ -105,6 +167,9 @@ export async function deleteBuild(buildId: string) {
   const { resolveStored } = await import("@/lib/storage");
   await rm(resolveStored(b.storagePath), { force: true });
   await db.build.delete({ where: { id: buildId } });
+  if (b.game.pendingBuildId === b.id) {
+    await db.game.update({ where: { id: b.gameId }, data: { pendingBuildId: null, reviewRequestedAt: null } });
+  }
   if (b.game.releasedBuildId === b.id) {
     // Deleting the live release unpublishes the game until an admin promotes another build.
     await db.game.update({ where: { id: b.gameId }, data: { releasedBuildId: null, status: "DRAFT" } });
@@ -116,22 +181,58 @@ export async function deleteBuild(buildId: string) {
   revalidatePath(`/games/${b.game.slug}`);
 }
 
-/** Site admins: send a build back through the scanner (e.g. after signature updates). */
+/**
+ * Site admins: allow a build whose scan could not finish because engines are
+ * missing (ClamAV/YARA not installed). It is rescanned right away; it only turns
+ * Clean if the built-in checks pass and nothing is flagged. Quarantined builds
+ * (real detections) can never be overridden.
+ */
+export async function overrideScan(buildId: string) {
+  const user = await requireStaff("ADMIN");
+  const b = await db.build.findUniqueOrThrow({
+    where: { id: buildId },
+    include: { game: true, findings: { where: { severity: { in: ["MALICIOUS", "POLICY"] } } } },
+  });
+  if (b.scanStatus !== "ERROR" || b.findings.length) throw new Error("Only builds whose scan could not finish, with nothing flagged, can be allowed");
+  // Conditional: still ERROR and still nothing blocking, at the moment of the write.
+  const { count } = await db.build.updateMany({
+    where: { id: buildId, scanStatus: "ERROR", findings: { none: { severity: { in: ["MALICIOUS", "POLICY"] } } } },
+    data: { scanOverrideAt: new Date(), scanOverrideById: user.id, scanStatus: "QUEUED", scanStartedAt: null, scanFinishedAt: null, scanAttempts: 0 },
+  });
+  if (!count) throw new Error("That build changed. Reload and try again.");
+  await db.activity.create({ data: { actorId: user.id, gameId: b.gameId, kind: "build.scan_override", summary: `allowed v${b.version} without the full malware scan` } });
+  revalidatePath("/admin");
+  revalidatePath(`/games/${b.game.slug}`);
+}
+
+/** Staff (mods and up): send a build back through the scanner (e.g. after signature updates). */
 export async function rescanBuild(buildId: string) {
-  const user = await requireUser();
-  if (!user.isAdmin) throw new Error("Site admins only");
-  await db.build.update({ where: { id: buildId }, data: { scanStatus: "QUEUED", scanStartedAt: null, scanFinishedAt: null, scanAttempts: 0 } });
+  const user = await requireStaff("MOD");
+  // Never requeue a build the worker is scanning right now.
+  const { count } = await db.build.updateMany({
+    where: { id: buildId, scanStatus: { notIn: ["QUEUED", "SCANNING"] } },
+    data: { scanStatus: "QUEUED", scanStartedAt: null, scanFinishedAt: null, scanAttempts: 0 },
+  });
+  if (!count) throw new Error("That build is already queued or being scanned.");
+  const b = await db.build.findUniqueOrThrow({ where: { id: buildId } });
+  await db.activity.create({ data: { actorId: user.id, gameId: b.gameId, kind: "build.rescan", summary: `sent v${b.version} back through the scanner` } });
   revalidatePath("/admin");
 }
 
 export async function adminDeleteBuild(buildId: string) {
-  const user = await requireUser();
-  if (!user.isAdmin) throw new Error("Site admins only");
-  const b = await db.build.findUniqueOrThrow({ where: { id: buildId } });
+  const user = await requireStaff("ADMIN");
+  const b = await db.build.findUniqueOrThrow({ where: { id: buildId }, include: { game: true } });
   const { rm } = await import("node:fs/promises");
   const { resolveStored } = await import("@/lib/storage");
   await rm(resolveStored(b.storagePath), { force: true });
   await db.build.delete({ where: { id: buildId } });
+  if (b.game.pendingBuildId === b.id) {
+    await db.game.update({ where: { id: b.gameId }, data: { pendingBuildId: null, reviewRequestedAt: null } });
+  }
+  if (b.game.releasedBuildId === b.id) {
+    await db.game.update({ where: { id: b.gameId }, data: { releasedBuildId: null, status: "DRAFT" } });
+  }
+  await db.activity.create({ data: { actorId: user.id, gameId: b.gameId, kind: "build.admin_deleted", summary: `deleted v${b.version} (${b.scanStatus.toLowerCase()}) as site admin` } });
   revalidatePath("/admin");
 }
 

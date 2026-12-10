@@ -23,13 +23,17 @@ async function authorize(ctx: Ctx) {
   if (build.scanStatus !== "CLEAN") {
     return { error: NextResponse.json({ error: `Build is ${build.scanStatus.toLowerCase()}` }, { status: 423 }) };
   }
-  if (!(await canViewGame(user.id, build.game))) return { error: NextResponse.json({ error: "No access" }, { status: 403 }) };
+  // A game staff took down can't be downloaded by anyone but staff.
+  if (build.game.takenDownAt && !user.isStaff) return { error: NextResponse.json({ error: "This game was taken down by staff" }, { status: 403 }) };
+  // Staff can fetch any Clean build so they can test it before approving.
+  if (!user.isStaff && !(await canViewGame(user.id, build.game))) return { error: NextResponse.json({ error: "No access" }, { status: 403 }) };
 
   const role = await getRole(user.id, { gameId: build.gameId });
-  // Players get exactly the build an admin promoted. Candidates are testers-only,
+  // Players get exactly the build a site admin approved. Candidates are testers-only,
   // so a contributor can't swap the public download by uploading.
-  const isRelease = build.game.status === "PUBLISHED" && build.game.releasedBuildId === build.id;
-  if (!isRelease && !roleAtLeast(role?.role, "TESTER")) {
+  // A release only counts once staff approval is on record (no legacy back door).
+  const isRelease = build.game.status === "PUBLISHED" && build.game.releasedBuildId === build.id && !!build.approvedAt;
+  if (!isRelease && !user.isStaff && !roleAtLeast(role?.role, "TESTER")) {
     return { error: NextResponse.json({ error: "Testers only" }, { status: 403 }) };
   }
   return { user, build, keyId: role?.keyId ?? null };
