@@ -1,0 +1,20 @@
+# Secrets and local state (web/.gitignore covers the app too; this is a backstop)
+.env
+.env.*
+!.env.example
+**/node_modules/
+**/.next/
+web/storage/
+web/data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+web/src/generated/
+# Third-party YouTube thumbnails used as private art reference (see REFERENCE.md for links)
+design/next-phase/reference/*.jpg
+.DS_Store
+Thumbs.db
+
+# Agent scratch files
+*.b64

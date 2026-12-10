@@ -1,0 +1,307 @@
+// The Reef data model.
+// SQLite for local dev; switch provider to "postgresql" for production.
+// String columns documented as "enum" are validated in src/lib/domain.ts.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// ---------- Auth.js (Discord) ----------
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+  discordId     String?   @unique
+  // Last time we confirmed this user is still in The Pod guild.
+  podVerifiedAt DateTime?
+  isAdmin       Boolean   @default(false)
+  bannedAt      DateTime?
+  createdAt     DateTime  @default(now())
+
+  accounts     Account[]
+  sessions     Session[]
+  ownedGames   Game[]          @relation("GameOwner")
+  ownedProjects Project[]      @relation("ProjectOwner")
+  memberships  Membership[]
+  builds       Build[]
+  createdKeys  AccessKey[]
+  redemptions  KeyRedemption[]
+  downloads    Download[]
+  messages     Message[]
+  tasks        Task[]
+  activities   Activity[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ---------- Games & builds ----------
+
+model Game {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  tagline     String   @default("")
+  description String   @default("")
+  coverUrl    String?
+  // JSON string[]: AI tools used to build the game.
+  aiTools     String   @default("[]")
+  // JSON string[]
+  tags        String   @default("[]")
+  repoUrl     String?
+  // enum: DRAFT | PUBLISHED | QUARANTINED
+  status      String   @default("DRAFT")
+  // enum: POD (every Pod member) | KEY (only key holders / members)
+  visibility  String   @default("POD")
+  // The exact build an admin promoted as the public release. Contributors can
+  // upload candidates, but only this build is downloadable by non-testers.
+  releasedBuildId String?
+  ownerId     String
+  owner       User     @relation("GameOwner", fields: [ownerId], references: [id])
+  projectId   String?
+  project     Project? @relation(fields: [projectId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  builds      Build[]
+  members     Membership[]
+  keys        AccessKey[]
+  activities  Activity[]
+}
+
+model Build {
+  id          String   @id @default(cuid())
+  gameId      String
+  game        Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  version     String
+  notes       String   @default("")
+  fileName    String
+  sizeBytes   Int
+  sha256      String
+  // Path relative to STORAGE_DIR. Lives under quarantine/ until verdict is CLEAN.
+  storagePath String
+  // enum: QUEUED | SCANNING | CLEAN | QUARANTINED | ERROR
+  scanStatus  String   @default("QUEUED")
+  scanStartedAt  DateTime?
+  scanFinishedAt DateTime?
+  // Last time every required engine positively passed this exact file.
+  lastVerifiedAt DateTime?
+  scanAttempts   Int       @default(0)
+  uploaderId  String
+  uploader    User     @relation(fields: [uploaderId], references: [id])
+  createdAt   DateTime @default(now())
+
+  steps       ScanStep[]
+  findings    ScanFinding[]
+  downloads   Download[]
+
+  @@index([scanStatus])
+}
+
+model ScanStep {
+  id         String    @id @default(cuid())
+  buildId    String
+  build      Build     @relation(fields: [buildId], references: [id], onDelete: Cascade)
+  order      Int
+  // enum: hash | unpack | clamav | yara | heuristics | sandbox
+  name       String
+  // enum: PENDING | RUNNING | PASSED | FAILED | SKIPPED | ERROR
+  status     String    @default("PENDING")
+  detail     String    @default("")
+  startedAt  DateTime?
+  finishedAt DateTime?
+
+  @@unique([buildId, name])
+}
+
+model ScanFinding {
+  id        String   @id @default(cuid())
+  buildId   String
+  build     Build    @relation(fields: [buildId], references: [id], onDelete: Cascade)
+  engine    String
+  // enum: INFO | WARN | MALICIOUS
+  severity  String
+  rule      String
+  path      String   @default("")
+  detail    String   @default("")
+  createdAt DateTime @default(now())
+}
+
+// ---------- Projects / groups ----------
+
+model Project {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  description String   @default("")
+  ownerId     String
+  owner       User     @relation("ProjectOwner", fields: [ownerId], references: [id])
+  createdAt   DateTime @default(now())
+
+  games      Game[]
+  members    Membership[]
+  keys       AccessKey[]
+  messages   Message[]
+  tasks      Task[]
+  activities Activity[]
+}
+
+// A user's role on exactly one of a game or a project.
+model Membership {
+  id        String     @id @default(cuid())
+  userId    String
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gameId    String?
+  game      Game?      @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  projectId String?
+  project   Project?   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  // enum: VIEWER | TESTER | CONTRIBUTOR | ADMIN | OWNER
+  role      String
+  // Key the membership came from; its limits (expiry, daily rate) keep applying.
+  keyId     String?
+  key       AccessKey? @relation(fields: [keyId], references: [id], onDelete: SetNull)
+  createdAt DateTime   @default(now())
+
+  @@unique([userId, gameId])
+  @@unique([userId, projectId])
+}
+
+// ---------- Access keys ----------
+
+model AccessKey {
+  id          String    @id @default(cuid())
+  // First characters of the key, shown in the UI ("POD-7F3K…"). Full key is never stored.
+  prefix      String
+  codeHash    String    @unique
+  label       String    @default("")
+  gameId      String?
+  game        Game?     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  projectId   String?
+  project     Project?  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  // Role granted on redemption. enum: VIEWER | TESTER | CONTRIBUTOR | ADMIN
+  role        String
+  maxUses     Int?
+  uses        Int       @default(0)
+  expiresAt   DateTime?
+  // Max downloads per holder per rolling 24h. Null = unlimited.
+  dailyDownloadLimit Int?
+  // Access granted by this key ends when the key expires (otherwise it is permanent).
+  accessExpiresWithKey Boolean @default(false)
+  revokedAt   DateTime?
+  createdById String
+  createdBy   User      @relation(fields: [createdById], references: [id])
+  createdAt   DateTime  @default(now())
+
+  redemptions KeyRedemption[]
+  memberships Membership[]
+  downloads   Download[]
+}
+
+model KeyRedemption {
+  id        String    @id @default(cuid())
+  keyId     String
+  key       AccessKey @relation(fields: [keyId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime  @default(now())
+
+  @@unique([keyId, userId])
+}
+
+model Download {
+  id        String     @id @default(cuid())
+  userId    String
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  buildId   String
+  build     Build      @relation(fields: [buildId], references: [id], onDelete: Cascade)
+  keyId     String?
+  key       AccessKey? @relation(fields: [keyId], references: [id], onDelete: SetNull)
+  createdAt DateTime   @default(now())
+
+  @@index([userId, keyId, createdAt])
+}
+
+// ---------- Collaboration ----------
+
+model Message {
+  id        String    @id @default(cuid())
+  projectId String
+  project   Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  authorId  String
+  author    User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  // Channel name inside the project, e.g. "general", "art", "bugs".
+  channel   String    @default("general")
+  body      String
+  parentId  String?
+  parent    Message?  @relation("Thread", fields: [parentId], references: [id], onDelete: Cascade)
+  replies   Message[] @relation("Thread")
+  createdAt DateTime  @default(now())
+
+  @@index([projectId, channel, createdAt])
+}
+
+model Task {
+  id         String   @id @default(cuid())
+  projectId  String
+  project    Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title      String
+  // enum: TODO | DOING | DONE
+  status     String   @default("TODO")
+  assigneeId String?
+  assignee   User?    @relation(fields: [assigneeId], references: [id], onDelete: SetNull)
+  createdAt  DateTime @default(now())
+}
+
+model Activity {
+  id        String   @id @default(cuid())
+  actorId   String
+  actor     User     @relation(fields: [actorId], references: [id], onDelete: Cascade)
+  gameId    String?
+  game      Game?    @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  projectId String?
+  project   Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  kind      String
+  summary   String
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}

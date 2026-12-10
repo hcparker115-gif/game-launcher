@@ -1,0 +1,98 @@
+/* Pod Arcade • semantic tokens. Apply data-theme="light" to the document root. */
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #10130f;
+  --surface-1: #181c17;
+  --surface-2: #222820;
+  --surface-3: #30382d;
+  --border: #394135;
+  --border-control: #74806d;
+  --text: #f3f3e9;
+  --text-muted: #b3bbac;
+  --accent: #d2fa67;
+  --accent-hover: #e1ff91;
+  --on-accent: #18200e;
+  --focus: #e4fe9e;
+  --success: #94e6af;
+  --success-bg: #183426;
+  --warning: #ffce79;
+  --warning-bg: #392d19;
+  --danger: #ffa8a0;
+  --danger-bg: #422522;
+  --info: #a4d8ed;
+  --info-bg: #1d323c;
+  --scrim: #100d0d;
+  --on-art: #fff8e9;
+  --shadow-panel: 0 3px 12px rgb(0 0 0 / .16);
+  --shadow-dialog: 0 22px 96px rgb(0 0 0 / .55);
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f4ea;
+  --surface-1: #fffff8;
+  --surface-2: #e9eddf;
+  --surface-3: #dbe2cf;
+  --border: #c4ccba;
+  --border-control: #707c65;
+  --text: #192018;
+  --text-muted: #515d4c;
+  --accent: #3d6418;
+  --accent-hover: #305311;
+  --on-accent: #ffffff;
+  --focus: #365d0d;
+  --success: #195d37;
+  --success-bg: #d9efdf;
+  --warning: #724900;
+  --warning-bg: #faebc7;
+  --danger: #972c2c;
+  --danger-bg: #fae0db;
+  --info: #24566b;
+  --info-bg: #daeaf1;
+  --shadow-panel: 0 3px 12px rgb(36 46 29 / .08);
+  --shadow-dialog: 0 22px 96px rgb(25 33 23 / .24);
+}
+:root, [data-theme] {
+  --scan-clean: var(--success);
+  --scan-clean-bg: var(--success-bg);
+  --scan-pending: var(--warning);
+  --scan-pending-bg: var(--warning-bg);
+  --scan-quarantined: var(--danger);
+  --scan-quarantined-bg: var(--danger-bg);
+  --font-display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+  --font-body: 'DM Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', Consolas, monospace;
+  --type-micro: .75rem;
+  --type-small: .875rem;
+  --type-body: 1rem;
+  --type-lead: 1.125rem;
+  --type-card: 1.5rem;
+  --type-section: 2rem;
+  --type-page: clamp(2.5rem, 4.5vw, 4.25rem);
+  --type-hero: clamp(4rem, 7.5vw, 7.5rem);
+  --leading-display: .94;
+  --leading-body: 1.5;
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --radius-control: .5rem;
+  --radius-card: .875rem;
+  --radius-feature: 1.25rem;
+  --radius-pill: 999px;
+  --motion-fast: 120ms;
+  --motion-normal: 200ms;
+  --motion-slow: 360ms;
+  --ease-out: cubic-bezier(.2,.7,.25,1);
+  --ease-in-out: cubic-bezier(.4,0,.2,1);
+  --rail-width: 212px;
+  --page-max: 1440px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root, [data-theme] { --motion-fast: 0ms; --motion-normal: 0ms; --motion-slow: 0ms; }
+}

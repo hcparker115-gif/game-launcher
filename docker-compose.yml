@@ -1,0 +1,42 @@
+# Scanning engines for The Reef.
+#   docker compose up -d clamav        -> clamd on localhost:3310 for local dev
+#   docker compose up -d               -> clamd + scanner worker (with YARA)
+services:
+  clamav:
+    image: clamav/clamav:1.5
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3310:3310"
+    volumes:
+      - clamav-db:/var/lib/clamav
+      - ./scanner/clamd.conf:/etc/clamav/clamd.conf:ro
+    healthcheck:
+      test: ["CMD", "clamdcheck.sh"]
+      interval: 60s
+      retries: 5
+      start_period: 180s   # first signature download takes a few minutes
+
+  scanner:
+    build:
+      context: ./web
+      dockerfile: ../scanner/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      clamav:
+        condition: service_healthy
+    env_file: ./web/.env
+    environment:
+      CLAMD_HOST: clamav
+      CLAMD_PORT: "3310"
+      YARA_BIN: yara
+      SCAN_ALLOW_MISSING_ENGINES: "false"
+      NODE_ENV: production
+      STORAGE_DIR: /data/storage
+      # Same file the web app uses (web/.env: DATABASE_URL="file:./data/dev.db").
+      DATABASE_URL: file:/data/db/dev.db
+    volumes:
+      - ./web/storage:/data/storage
+      - ./web/data:/data/db
+
+volumes:
+  clamav-db:
