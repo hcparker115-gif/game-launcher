@@ -8,6 +8,7 @@ import { db } from "@/lib/db";
 import { requireStaff, requireUser } from "@/lib/session";
 import { createKey, getRole, KeyError, previewKey, redeemKey } from "@/lib/access";
 import { KEY_ROLES, roleAtLeast, slugify } from "@/lib/domain";
+import { syncAchievements } from "@/lib/play-data";
 
 export async function signOutAction() {
   await signOut({ redirectTo: "/signin" });
@@ -86,6 +87,9 @@ async function releaseBuild(actorId: string, gameId: string, buildId: string, ap
     }),
   ]);
   await db.activity.create({ data: { actorId, gameId, kind: "game.published", summary: `released v${game.builds[0]?.version} of ${game.title}` } });
+  // The release's reef.json defines achievements; import them now, not on someone's first play.
+  const released = await db.build.findUnique({ where: { id: buildId }, select: { storagePath: true } });
+  if (released) await syncAchievements(gameId, released.storagePath).catch(() => 0);
   revalidatePath(`/games/${game.slug}`);
   revalidatePath("/store");
   revalidatePath("/admin");
@@ -107,7 +111,7 @@ async function checkReleasable(gameId: string, buildId: string) {
  * Site admins release directly, and re-releasing an already-approved build
  * (e.g. rolling back) needs no second review.
  */
-export async function publishGame(gameId: string, buildId: string): Promise<{ error?: string; pendingReview?: boolean }> {
+export async function publishGame(gameId: string, buildId: string, rollbackReason?: string): Promise<{ error?: string; pendingReview?: boolean }> {
   const user = await requireUser({ fresh: true });
   const r = await getRole(user.id, { gameId });
   if (!user.isStaff && !roleAtLeast(r?.role, "ADMIN")) return { error: "Only admins can publish" };
@@ -115,6 +119,9 @@ export async function publishGame(gameId: string, buildId: string): Promise<{ er
   if (takenDown?.takenDownAt && !user.isStaff) return { error: `Staff took this game down${takenDown.takedownReason ? `: ${takenDown.takedownReason}` : ""}. Ask a mod to restore it.` };
   const check = await checkReleasable(gameId, buildId);
   if ("error" in check) return { error: check.error };
+  // Going back to an older build: record why, so followers see it in their feed.
+  const reason = String(rollbackReason ?? "").trim().slice(0, 300);
+  if (reason) await db.build.update({ where: { id: buildId }, data: { releaseReason: reason } });
   // Staff (mods and up) are the reviewers, so their releases count as approval.
   if (user.isStaff || check.build.approvedAt) {
     await releaseBuild(user.id, gameId, buildId, user.isStaff && !check.build.approvedAt);

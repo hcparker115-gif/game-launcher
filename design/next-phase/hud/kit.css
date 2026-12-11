@@ -1,0 +1,48 @@
+/* Shared kit for the HUD layout mockups. Live tokens from web/src/app/tokens.css. */
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap");
+:root {
+  color-scheme: dark;
+  --bg: #090e17; --surface-1: #101925; --surface-2: #182434; --surface-3: #223246;
+  --border: #33475e; --text: #eef4ff; --muted: #b5c3d4; --accent: #8ccaff; --ember: #ffad66;
+  --success: #96e7c8; --success-bg: #14322d; --warning: #ffd299; --warning-bg: #392b20;
+  --danger: #ffb2ae; --info-bg: #172e47; --brass: #c9a45c; --glass: rgb(16 25 37 / .72);
+  --art: "../../../web/public/art/";
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; }
+body { background: radial-gradient(ellipse at 78% -10%, #172435 0, transparent 52%), var(--bg); color: var(--text); font: 15px/1.5 Inter, "Segoe UI", sans-serif; }
+.display { font-family: Cinzel, Georgia, serif; font-weight: 600; letter-spacing: -.01em; line-height: 1.05; }
+.mono { font-family: "IBM Plex Mono", Consolas, monospace; }
+.eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+.silver { background: linear-gradient(175deg, #fff 12%, #ecf6ff 35%, #b4c6d9 49%, #e3f3ff 51%, #c4d3e2 78%, #f8f3e9 93%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1px 0 #091323) drop-shadow(0 0 7px #417cbb55); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-family: Cinzel, serif; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; font-size: 20px; white-space: nowrap; }
+.crest { width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #cfe6ff, #3d7bff 55%, #10234a); box-shadow: 0 0 14px #3d7bff88, inset 0 0 0 2px #c9a45c; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 5px; box-shadow: 0 3px 12px rgb(0 0 0 / .2); }
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; padding: 2px 8px; border-radius: 3px; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; }
+.pill.clean { color: var(--success); background: var(--success-bg); border-color: #2c5a4e; }
+.pill.warn { color: var(--warning); background: var(--warning-bg); border-color: #6a4d2c; }
+.pill.info { color: var(--accent); background: var(--info-bg); border-color: #2d4f86; }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: 4px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-weight: 600; font-size: 14px; white-space: nowrap; }
+.btn.primary { background: var(--accent); color: #071423; border-color: var(--accent); }
+.btn.sm { height: 30px; padding: 0 11px; font-size: 13px; }
+.ico { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.dot { position: absolute; top: -4px; right: -6px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--ember); color: #1d0d00; font: 700 11px/18px Inter; text-align: center; }
+.kbd { font: 500 11px "IBM Plex Mono", monospace; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 3px; padding: 0 5px; color: var(--muted); }
+.search { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border-radius: 4px; border: 1px solid var(--border); background: rgb(9 14 23 / .6); color: var(--muted); font-size: 14px; }
+.search span:first-of-type { flex: 1; }
+.avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #3b5f8a, #1a2c44); display: grid; place-items: center; font-weight: 700; font-size: 13px; border: 1px solid var(--border); flex: none; }
+.art { background-size: cover; background-position: center; }
+.tile { position: relative; border-radius: 5px; overflow: hidden; border: 1px solid var(--border); background: var(--surface-1); }
+.tile .img { aspect-ratio: 16/9; background-size: cover; background-position: center; }
+.tile .body { padding: 12px 14px 14px; }
+.tile h4 { font-size: 16px; margin: 2px 0 3px; }
+.tile p { font-size: 13px; color: var(--muted); }
+.tile .badges { position: absolute; left: 10px; top: 10px; display: flex; gap: 6px; }
+.scrim { background: linear-gradient(90deg, rgb(6 10 18 / .92) 0, rgb(6 10 18 / .55) 45%, transparent 75%), linear-gradient(0deg, rgb(6 10 18 / .9), transparent 50%); }
+.label-tag.top { top: 64px; bottom: auto; }
+.label-tag { position: absolute; z-index: 50; right: 18px; bottom: 14px; font: 500 12px "IBM Plex Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--brass); background: rgb(9 14 23 / .8); border: 1px solid #5b4a26; padding: 4px 10px; border-radius: 3px; }
+/* Phone inset frame */
+.phone { position: absolute; width: 300px; height: 620px; border-radius: 34px; border: 8px solid #1c2735; background: var(--bg); overflow: hidden; box-shadow: 0 30px 80px rgb(0 0 0 / .6), 0 0 0 1px #3a4b60; }
+.phone .scale { width: 390px; height: 830px; transform: scale(.728); transform-origin: 0 0; position: relative; }
+/* In-game canvas stand-in: the real Lantern Dive art */
+.game { background: #02060c url("../../../web/public/art/card-lantern-dive-1920.webp") center/cover; }

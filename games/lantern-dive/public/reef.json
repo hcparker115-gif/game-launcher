@@ -1,0 +1,52 @@
+{
+  "achievements": [
+    {
+      "id": "first-plaque",
+      "name": "Hundred-Metre Plaque",
+      "description": "Dive past the first wall plaque at 100 m.",
+      "hidden": false
+    },
+    {
+      "id": "wreck-field",
+      "name": "Into the Wreck Field",
+      "description": "Reach the Wreck Field.",
+      "hidden": false
+    },
+    {
+      "id": "lantern-ruins",
+      "name": "Lantern Ruins",
+      "description": "Reach the drowned Lantern Ruins.",
+      "hidden": false
+    },
+    {
+      "id": "the-abyss",
+      "name": "The Abyss",
+      "description": "Reach the Abyss. Keep the light alive.",
+      "hidden": false
+    },
+    {
+      "id": "pearl-chain",
+      "name": "String of Pearls",
+      "description": "Chain six pearls without breaking the combo.",
+      "hidden": false
+    },
+    {
+      "id": "close-calls",
+      "name": "Whisker Close",
+      "description": "Brush past 10 hazards in a single dive.",
+      "hidden": false
+    },
+    {
+      "id": "new-record",
+      "name": "Deeper Than Before",
+      "description": "Beat your own depth record.",
+      "hidden": false
+    },
+    {
+      "id": "daily-dive",
+      "name": "Daily Diver",
+      "description": "Finish a Daily Dive.",
+      "hidden": false
+    }
+  ]
+}

@@ -9,6 +9,9 @@ export const COVER_LIBRARY: ArtPiece[] = [
   { id: "card-last-lantern", label: "Last Lantern: wolf warden at the gate", video: "card-last-lantern" },
   { id: "default-game-cover", label: "Sapphire lamp on the quay", video: "default-game-cover" },
   { id: "hero-last-lantern", label: "The drowned citadel gate" },
+  { id: "card-lantern-dive", label: "Lantern Dive: Pip in the trench" },
+  { id: "card-tidepool-merge", label: "Tidepool Merge: the tide board" },
+  { id: "card-reef-wardens", label: "Reef Wardens: coral at the Heart" },
 ];
 
 export const DEFAULT_COVER = "default-game-cover";

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id="kelp" x2=".48" y2="1"><stop offset="0" stop-color="#b9e4c3"/><stop offset="0.34" stop-color="#66b3a6"/><stop offset="0.72" stop-color="#428885"/><stop offset="1" stop-color="#275f66"/></linearGradient></defs>
+<path d="M15 81Q28 75 37 58Q54 28 85 41Q67 40 65 55Q65 67 81 65L79 53L113 65L87 88L86 77Q65 84 51 75Q37 96 15 81Z" fill="url(#kelp)" stroke="#102130" stroke-width="3" />
+<path d="M26 79Q39 72 46 57Q58 40 73 42" fill="none" stroke="#d8f4e2" stroke-width="3" />
+</svg>

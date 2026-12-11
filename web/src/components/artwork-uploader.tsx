@@ -8,7 +8,7 @@ import { ART_SPECS, artworkSrc, cropParam, MAX_ART_MB, minHeight, type ArtKind, 
 
 export type SlotState = {
   kind: ArtKind;
-  current: { id: string } | null;
+  current: { id: string; caption?: string } | null;
   pending: { id: string; at: string } | null;
   rejected: { note: string; at: string } | null;
 };
@@ -91,7 +91,7 @@ export function ArtworkUploader({ slot, target, autoApprove }: { slot: SlotState
 
   const shown = (slot.pending ? artworkSrc(slot.pending.id, 1280) : slot.current ? artworkSrc(slot.current.id, 1280) : null);
   const framed = Boolean(preview && crop);
-  const state = framed ? "Preview (not sent yet)" : slot.pending ? "Waiting for staff approval" : slot.current ? "Live" : "Using Reef art";
+  const state = framed ? "Preview (not sent yet)" : slot.pending ? "Waiting for staff approval" : slot.current ? "Live" : slot.kind.startsWith("STILL_") ? "Empty slot" : "Using Reef art";
   const portrait = spec.aspect < 1;
   const round = slot.kind === "AVATAR";
   const id = `art-${slot.kind}`;
@@ -116,7 +116,7 @@ export function ArtworkUploader({ slot, target, autoApprove }: { slot: SlotState
           // eslint-disable-next-line @next/next/no-img-element -- local preview or our own artwork route
           <img src={shown} alt="" className="art-fill" />
         ) : (
-          <div className="grid h-full place-items-center p-3 text-center text-xs text-muted"><span><Icon name="image" size={20} /><br />No custom {spec.label.toLowerCase()}</span></div>
+          <div className="grid h-full place-items-center p-3 text-center text-xs text-muted"><span><Icon name="image" size={20} /><br />{slot.kind.startsWith("STILL_") ? "No still yet" : `No custom ${spec.label.toLowerCase()}`}</span></div>
         )}
         <span className={`pill absolute ${round ? "bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap" : "left-2 top-2"} ${framed ? "badge-info" : slot.pending ? "badge-pending" : slot.current ? "badge-clean" : ""}`}>{state}</span>
       </div>

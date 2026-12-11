@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id="shell" x2=".48" y2="1"><stop offset="0" stop-color="#ffdfc5"/><stop offset="0.34" stop-color="#efa999"/><stop offset="0.72" stop-color="#c77c77"/><stop offset="1" stop-color="#884f56"/></linearGradient></defs>
+<path d="M53 98Q37 92 20 68Q10 54 20 48Q17 37 29 36Q31 24 42 28Q49 17 59 23Q70 13 78 23Q91 18 96 31Q110 29 111 43Q123 49 115 61Q114 73 105 77L75 99L74 106Q63 111 52 105Z" fill="url(#shell)" stroke="#102130" stroke-width="3" />
+<path d="M62 96Q42 72 21 49" fill="none" stroke="#985e65" stroke-width="2.6" />
+<path d="M64 94Q43 70 23 50" fill="none" stroke="#ffd8c6" stroke-width="1.6" />
+<path d="M62 96Q47.5 72 32 37" fill="none" stroke="#985e65" stroke-width="2.6" />
+<path d="M64 94Q48.5 70 34 38" fill="none" stroke="#ffd8c6" stroke-width="1.6" />
+<path d="M62 96Q53.5 72 44 29" fill="none" stroke="#985e65" stroke-width="2.6" />
+<path d="M64 94Q54.5 70 46 30" fill="none" stroke="#ffd8c6" stroke-width="1.6" />
+<path d="M62 96Q61.5 72 60 25" fill="none" stroke="#985e65" stroke-width="2.6" />
+<path d="M64 94Q62.5 70 62 26" fill="none" stroke="#ffd8c6" stroke-width="1.6" />
+<path d="M62 96Q69.5 72 76 26" fill="none" stroke="#985e65" stroke-width="2.6" />
+<path d="M64 94Q70.5 70 78 27" fill="none" stroke="#ffd8c6" stroke-width="1.6" />
+<path d="M62 96Q78.5 72 94 33" fill="none" stroke="#985e65" stroke-width="2.6" />
+<path d="M64 94Q79.5 70 96 34" fill="none" stroke="#ffd8c6" stroke-width="1.6" />
+<path d="M62 96Q85.5 72 108 45" fill="none" stroke="#985e65" stroke-width="2.6" />
+<path d="M64 94Q86.5 70 110 46" fill="none" stroke="#ffd8c6" stroke-width="1.6" />
+<path d="M62 96Q87.5 72 112 58" fill="none" stroke="#985e65" stroke-width="2.6" />
+<path d="M64 94Q88.5 70 114 59" fill="none" stroke="#ffd8c6" stroke-width="1.6" />
+<path d="M22 47Q21 38 30 39Q34 27 42 31" fill="none" stroke="#fff0dd" stroke-width="2.4" />
+</svg>

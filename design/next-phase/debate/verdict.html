@@ -1,0 +1,155 @@
+<title>Reef Roadmap Verdict</title>
+<meta name="claude:search" content="A roadmap decision for The Reef game hub, reached by debate between Claude and GPT. It shows a ten-stop route from reliability work to multiplayer, a table of disputes with each side's position and the verdict, and answers on chat, debugging, support, a local AI assistant, a desktop launcher and admin chat review. Deep sea blue page with brass and sapphire accents, like a nautical chart.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a decision document for the owner
+   IDEA a navigator's chart: the roadmap is a dive route with numbered soundings
+   PICTURE the route itself: ten stations along one line, phases as depth bands
+   COLOUR ink-blue sea, bone ink, sapphire lead, brass accent, ember for warnings
+   TYPE Cinzel (the Reef's display lettering) + Inter
+   LAYOUT title and verdict across the top, full-width route below; phone stacks the route vertically */
+:root{color-scheme:dark;--bg:#07101b;--panel:#0d1b2b;--line:#1f3550;--ink:#e9e4d8;--muted:#9fb0c4;--sap:#3d7bff;--glass:#5fd3c6;--brass:#c9a45c;--ember:#ff8a3d}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:-.01em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);max-width:18ch}
+h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:14px}
+p{margin:0 0 12px;max-width:70ch}
+.lead{font-size:18px;color:var(--ink);max-width:62ch;margin-top:16px}
+.muted{color:var(--muted)}
+.top{display:grid;gap:28px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}
+.asks{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.asks dt{font-weight:600;color:var(--brass);margin-top:10px}
+.asks dt:first-child{margin-top:0}
+.asks dd{margin:2px 0 0;color:var(--ink);font-size:15px}
+.hero{background:linear-gradient(180deg,#0a1a2c,#050b14);border-block:1px solid var(--line)}
+.route{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 18px}
+.phase{grid-column:1/-1;display:flex;gap:12px;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}
+.phase b{font-family:Cinzel,serif;color:var(--brass);font-size:18px}
+.phase span{color:var(--muted);font-size:14px}
+.stop{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px 16px}
+.stop .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9cc0ff,var(--sap) 60%,#1b3f8f);color:#061022;font-weight:700;margin-bottom:8px;box-shadow:0 0 18px rgb(61 123 255/.45)}
+.stop.zero .n{background:radial-gradient(circle at 35% 30%,#ffd2a8,var(--ember) 60%,#8f3a10);box-shadow:0 0 18px rgb(255 138 61/.45)}
+.stop h3{margin:0 0 4px;font-size:16px}
+.stop p{font-size:14px;color:var(--muted);margin:0}
+.who{display:inline-block;margin-top:8px;font-size:12px;color:var(--glass)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--brass);font-weight:600}
+td.v{color:var(--ink);font-weight:500}
+.win{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.win.c{color:#9cc0ff;border-color:#2d4f86}.win.g{color:var(--glass);border-color:#23605a}.win.o{color:var(--ember);border-color:#7a4320}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin:0 0 6px;font-size:17px;color:var(--ink)}
+.card p,.card li{font-size:15px;color:var(--muted)}
+.card ul{margin:6px 0 0;padding-left:18px}
+.warn{border-color:#7a4320;background:linear-gradient(180deg,#1d130c,var(--panel))}
+.warn h3{color:var(--ember)}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.games .card h3{font-family:Cinzel,serif;color:var(--brass)}
+footer{color:var(--muted);font-size:14px}
+@media(max-width:900px){.top{grid-template-columns:1fr}.route{grid-template-columns:repeat(2,minmax(0,1fr))}.games{grid-template-columns:1fr}}
+@media(max-width:600px){.route{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}table{font-size:13px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--brass);flex:0 0 38%}}
+</style>
+
+<section class="band">
+  <div class="wrap top">
+    <div>
+      <h1>Build the playtest loop first, on a site that stays up</h1>
+      <p class="lead">Claude and GPT each wrote an independent plan, then attacked the other's. After two rounds we agree on the order: keep the Reef running and backed up, then make "upload, play, report, fix, retest" fast. Browser play ships in that first release, using our three Reef Originals games. The desktop app, local AI and multiplayer follow, each as a small pilot.</p>
+      <p class="muted">North star, from GPT: the share of test requests that get a useful answer within 48 hours, and the share of fixes the original tester confirms.</p>
+    </div>
+    <dl class="asks">
+      <dt>Local AI just for the Pod?</dt><dd>Yes. Your RTX 5070 Ti runs a 7B–14B model privately. It needs a queue and a pause switch for when you game.</dd>
+      <dt>Steam-style download app?</dt><dd>Yes, built with Tauri: a small Windows installer for installing, updating, repairing and launching games. It comes in phase 3.</dd>
+      <dt>Multiplayer server hosting?</dt><dd>Start with game nights on a simple room server. Real dedicated servers go on a rented machine, never your PC.</dd>
+      <dt>Admin-only chat logs?</dt><dd>Yes. Only admins and the owner can see them, every read is recorded, and members are told it exists.</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="band hero" aria-labelledby="route-h">
+  <div class="wrap">
+    <h2 id="route-h">The route, in order</h2>
+    <div class="route">
+      <div class="phase"><b>Step zero</b><span>Days, before any feature</span></div>
+      <div class="stop zero"><span class="n">0</span><h3>Keep it up, keep it safe</h3><p>Windows services that restart on crash and before login. Nightly backups with an encrypted off-PC copy, restore tested. Outside uptime alert to Discord.</p><span class="who">Claude proposed · GPT conceded</span></div>
+      <div class="stop zero"><span class="n">0</span><h3>Admin-only site log</h3><p>The site log currently opens for mods too. Lock it to admins and the owner, as you originally asked.</p><span class="who">Found by GPT</span></div>
+      <div class="phase"><b>Phase 1</b><span>First web release</span></div>
+      <div class="stop"><span class="n">1</span><h3>Test requests</h3><p>A maker names the build, one question, the expected minutes and a deadline. Plus a "needs testers" shelf and "how I made this" notes.</p><span class="who">GPT's spine</span></div>
+      <div class="stop"><span class="n">2</span><h3>Feedback, triage, retest</h3><p>Structured reports with optional redacted diagnostics. "Fixed in build N" invites the tester back to confirm.</p><span class="who">Both</span></div>
+      <div class="stop"><span class="n">3</span><h3>Browser play</h3><p>HTML games run on a separate, cookie-free domain inside a sandbox, with one access grant per play session and the feedback form beside the game.</p><span class="who">Claude pushed it into phase 1</span></div>
+      <div class="stop"><span class="n">4</span><h3>Support</h3><p>A help centre and private tickets for access, scan disputes and appeals.</p><span class="who">Both</span></div>
+      <div class="stop"><span class="n">5</span><h3>Chat and moderation</h3><p>Real-time chat about games and projects. Members can report a message, and admins review it with the surrounding context. One-way Discord posts for test invites.</p><span class="who">Both</span></div>
+      <div class="phase"><b>Phase 2–3</b><span>Pilots, each with a pass/fail test</span></div>
+      <div class="stop"><span class="n">6</span><h3>Engines and starter kits</h3><p>Versioned engine and template listings with licence, example game and maintainer, playable in the browser where possible.</p><span class="who">Both</span></div>
+      <div class="stop"><span class="n">7</span><h3>Reef Guide (local AI)</h3><p>Answers from the help pages with links to its sources, plus explanations of crash and scan reports. It runs on your PC, only for signed-in Pod members, and can only read, never act.</p><span class="who">Both</span></div>
+      <div class="stop"><span class="n">8</span><h3>Windows launcher</h3><p>Tauri app with a local Installed view. Install, verify, update, repair, launch. Signed updates.</p><span class="who">Both</span></div>
+      <div class="stop"><span class="n">9</span><h3>Multiplayer nights</h3><p>One room server through the tunnel for one game. Measure reconnects and upload use.</p><span class="who">GPT's framing</span></div>
+      <div class="stop"><span class="n">10</span><h3>Dedicated servers</h3><p>Only when a team commits: a disposable rented VM per untrusted game server, with a spending cap and a named operator.</p><span class="who">Both</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="disp-h">
+  <div class="wrap">
+    <h2 id="disp-h">Where we disagreed, and the call</h2>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Question</th><th>Claude</th><th>GPT</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Question">When does browser play ship?</td><td data-l="Claude">First release</td><td data-l="GPT">Later, then conceded one trial in the first release</td><td class="v" data-l="Verdict">First release, seeded with our three games <span class="win c">Claude</span></td></tr>
+          <tr><td data-l="Question">What comes before features?</td><td data-l="Claude">Services, backups, alerts</td><td data-l="GPT">Missing, then conceded and added a restore drill</td><td class="v" data-l="Verdict">Step zero, with a real restore test <span class="win c">Claude</span></td></tr>
+          <tr><td data-l="Question">Desktop app UI</td><td data-l="Claude">Load the live site with native powers</td><td data-l="GPT">Bundle the privileged screens locally</td><td class="v" data-l="Verdict">Bundled. A website bug must never reach members' PCs <span class="win g">GPT</span></td></tr>
+          <tr><td data-l="Question">AI model size</td><td data-l="Claude">14B, 8k context</td><td data-l="GPT">7B, 4k context</td><td class="v" data-l="Verdict">Benchmark both on 20 real questions on your PC, then pick <span class="win">Test</span></td></tr>
+          <tr><td data-l="Question">AI search</td><td data-l="Claude">Vector embeddings</td><td data-l="GPT">SQLite full-text search first</td><td class="v" data-l="Verdict">Full-text first, vectors only if they fix misses <span class="win g">GPT</span></td></tr>
+          <tr><td data-l="Question">Chat log retention</td><td data-l="Claude">90 days (down from 180)</td><td data-l="GPT">30 days, case evidence kept longer</td><td class="v" data-l="Verdict">60 days, case evidence kept longer <span class="win o">Owner</span></td></tr>
+          <tr><td data-l="Question">Discord</td><td data-l="Claude">Bot posts for builds and tests</td><td data-l="GPT">Manual posts first, no mirroring</td><td class="v" data-l="Verdict">One-way webhook posts only, no copying private chat into Discord <span class="win">Merged</span></td></tr>
+          <tr><td data-l="Question">Direct messages</td><td data-l="Claude">Skip</td><td data-l="GPT">Skip</td><td class="v" data-l="Verdict">Skip. Discord already does it <span class="win">Agreed</span></td></tr>
+          <tr><td data-l="Question">Game servers on your PC?</td><td data-l="Claude">Never for member code</td><td data-l="GPT">Never for member code</td><td class="v" data-l="Verdict">Agreed. The tunnel has no UDP, and Windows Home can't isolate member code well enough <span class="win">Agreed</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="ask-h">
+  <div class="wrap">
+    <h2 id="ask-h">Your asks, answered</h2>
+    <div class="grid2">
+      <div class="card"><h3>AI assistant on your PC</h3><p>Ollama on your machine, reachable only from the Reef server and never through the tunnel. It starts with Qwen2.5-Coder at 7B (4.7 GB) or 14B (9 GB), so there's plenty of room on 16 GB. It answers one request at a time with a short queue and daily limits per member. It reads only what the asking member could see anyway. It can't post, approve or change anything. When you're gaming, it pauses and points people to the help pages.</p></div>
+      <div class="card"><h3>Standalone app like Steam</h3><p>Tauri 2: a small installer that uses the browser engine already in Windows. Sign-in goes through Discord in your normal browser. It only installs games that were fully scanned and approved, and it re-checks each file before launch. It keeps saves safe across updates, and an interrupted update leaves the old version working. A signing certificate (about $10 a month through Microsoft, if you're eligible) reduces the "unknown publisher" warning, but new apps can still trigger it at first.</p></div>
+      <div class="card"><h3>Debugging</h3><ul><li>Bug reports tied to the exact build</li><li>Logs the tester previews and cleans before sending</li><li>Console errors captured during browser play</li><li>Repeat crashes grouped together, then the retest loop</li><li>A checker that catches broken uploads, with plain-English scan reports</li></ul></div>
+      <div class="card"><h3>Chat and support</h3><ul><li>Real-time chat about games, builds and projects, not a second Discord</li><li>Private support tickets with a named staff owner</li><li>A help centre that also feeds the AI's answers</li><li>Discord posts that recruit testers</li></ul></div>
+      <div class="card"><h3>Admin-only chat review</h3><ul><li>Admins and the owner only. Mods can route reports but never read logs</li><li>Each read needs a reason and is logged before the text shows</li><li>A notice sits by every chat box</li><li>No bulk exports at first. Old chat deletes on schedule, and backups honour the deletions</li></ul></div>
+      <div class="card"><h3>Ideas and engines</h3><ul><li>A "needs testers" shelf and "how I made this" notes</li><li>Devlogs and game jams</li><li>Engine and starter-kit listings with licence, version and an example game</li><li>Remixable templates, tried in the browser</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="games-h">
+  <div class="wrap">
+    <h2 id="games-h">Reef Originals: three browser games, in progress</h2>
+    <p class="muted">Our own takes on popular web game genres. They are the first browser-play titles and the test subjects for feedback and multiplayer. GPT is drawing every visual; Claude is coding.</p>
+    <div class="games">
+      <div class="card"><h3>Lantern Dive</h3><p>One-touch descent arcade. Pip the harbor seal (no dorsal fin) dives a trench while the lantern's light runs down. Pearls refill it. Depth zones, upgrades and a Daily Dive.</p></div>
+      <div class="card"><h3>Tidepool Merge</h3><p>Sliding merge puzzle, from sand up to the Great Lantern. The tide shifts a row every eight moves, with warning first. Barnacles, a thieving crab and 30 goal levels.</p></div>
+      <div class="card"><h3>Reef Wardens</h3><p>Tower defense with living coral that grows and fuses. The tide opens and closes lanes between waves, and you pick a relic after each boss.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="dec-h">
+  <div class="wrap grid2">
+    <div class="card warn"><h3 id="dec-h">Decisions only you can make</h3><ul><li><b>Chat retention:</b> decided: 60 days, with evidence attached to an open report kept until the case closes.</li><li><i>The rest are deferred until they become a real problem.</i></li><li><b>Services install:</b> one admin prompt to keep the site up through reboots.</li><li><b>Off-PC backup target:</b> a cloud bucket (a few dollars a month) or a drive you rotate.</li><li><b>Signing certificate</b> for the app, when we reach phase 3.</li><li><b>Cloud AI fallback:</b> off by default. On only if you opt in with a spending cap.</li></ul></div>
+    <div class="card"><h3>Where the full debate lives</h3><p>Four position papers are in the repo under <code>design/next-phase/debate/</code>: both round-one plans and both rebuttals. Each claim links its source, and each dispute names the cheap test that would settle it.</p></div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">Debate between Claude and GPT for The Reef · December 2026</div></footer>

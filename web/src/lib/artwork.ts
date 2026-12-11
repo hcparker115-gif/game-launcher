@@ -196,7 +196,8 @@ export const targetOf = (a: { gameId: string | null; profileUserId: string | nul
   a.gameId ? { type: "game", gameId: a.gameId } : { type: "profile", userId: a.profileUserId! };
 
 // Game slots: thumbnail, banner, side banner. Profile slots: picture, banner, side banner.
-const POINTER: Record<ArtKind, "thumbArtId" | "bannerArtId" | "sideArtId" | "avatarArtId"> = { THUMBNAIL: "thumbArtId", BANNER: "bannerArtId", SIDEBAR: "sideArtId", AVATAR: "avatarArtId" };
+// Gameplay stills have no pointer field: the approved STILL_n row is the live one.
+const POINTER: Partial<Record<ArtKind, "thumbArtId" | "bannerArtId" | "sideArtId" | "avatarArtId">> = { THUMBNAIL: "thumbArtId", BANNER: "bannerArtId", SIDEBAR: "sideArtId", AVATAR: "avatarArtId" };
 
 type Files = { id: string; widths: string };
 
@@ -223,7 +224,7 @@ async function approveInTx(tx: Tx, artId: string, reviewer: Actor): Promise<File
   const { count } = await tx.artwork.updateMany({ where: { id: artId, status: "PENDING" }, data: { status: "APPROVED", reviewedById: reviewer.id, reviewedAt: new Date(), reviewNote: "" } });
   if (!count) throw new ArtError("That image changed while you were reviewing it. Reload and try again.", 409);
   const field = POINTER[art.kind as ArtKind];
-  if (art.gameId) { if (field !== "avatarArtId") await tx.game.update({ where: { id: art.gameId }, data: { [field]: art.id } }); }
+  if (!field) { /* still: nothing to point at */ } else if (art.gameId) { if (field !== "avatarArtId") await tx.game.update({ where: { id: art.gameId }, data: { [field]: art.id } }); }
   else if (field !== "thumbArtId") await tx.user.update({ where: { id: art.profileUserId! }, data: { [field]: art.id } });
   return old;
 }
@@ -288,7 +289,7 @@ export async function removeArtwork(artId: string, expected: ("PENDING" | "APPRO
     const { count } = await tx.artwork.updateMany({ where: { id: artId, status: a.status }, data: { status, reviewedById: reviewerId, reviewedAt: new Date(), reviewNote: note } });
     if (!count) return null;
     const field = POINTER[a.kind as ArtKind];
-    if (a.gameId) { if (field !== "avatarArtId") await tx.game.updateMany({ where: { id: a.gameId, [field]: a.id }, data: { [field]: null } }); }
+    if (!field) { /* still */ } else if (a.gameId) { if (field !== "avatarArtId") await tx.game.updateMany({ where: { id: a.gameId, [field]: a.id }, data: { [field]: null } }); }
     else if (field !== "thumbArtId") await tx.user.updateMany({ where: { id: a.profileUserId!, [field]: a.id }, data: { [field]: null } });
     return a;
   });

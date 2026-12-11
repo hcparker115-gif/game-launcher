@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 112 112" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id="basalt" x2=".48" y2="1"><stop offset="0" stop-color="#8b9ea9"/><stop offset="0.34" stop-color="#516574"/><stop offset="0.72" stop-color="#344957"/><stop offset="1" stop-color="#202c39"/></linearGradient><linearGradient id="shell" x2=".48" y2="1"><stop offset="0" stop-color="#ffdfc5"/><stop offset="0.34" stop-color="#efa999"/><stop offset="0.72" stop-color="#c77c77"/><stop offset="1" stop-color="#884f56"/></linearGradient></defs>
+<ellipse cx="56" cy="59" rx="23" ry="17" fill="url(#basalt)" stroke="#102130" stroke-width="2.1"/>
+<path d="M36 57Q39 48 50 46" fill="none" stroke="#819aa4" stroke-width="1.7" />
+<g transform="translate(56 57) scale(1.03) translate(-62 -57)">
+<path d="M28 58Q22 44 33 36Q37 23 52 25Q62 18 72 26Q89 23 92 38Q104 45 97 60Q102 75 88 81Q82 94 65 89Q49 96 39 86Q23 83 26 69Q21 62 28 58Z" fill="url(#shell)" stroke="#102130" stroke-width="2.4" />
+<path d="M34 51Q30 40 42 38Q54 37 49 49Q44 58 36 56Q31 56 34 64" fill="none" stroke="#8b515b" stroke-width="5.6" />
+<path d="M34 51Q30 40 42 38Q54 37 49 49Q44 58 36 56Q31 56 34 64" fill="none" stroke="#f2c2a3" stroke-width="2" transform="translate(-1 -1.8)"/>
+<path d="M56 30Q68 24 73 33Q77 41 66 43Q54 45 56 56Q58 65 49 68Q40 70 40 80" fill="none" stroke="#8b515b" stroke-width="5.6" />
+<path d="M56 30Q68 24 73 33Q77 41 66 43Q54 45 56 56Q58 65 49 68Q40 70 40 80" fill="none" stroke="#f2c2a3" stroke-width="2" transform="translate(-1 -1.8)"/>
+<path d="M82 32Q92 40 83 47Q77 51 70 49Q65 49 66 55Q66 61 76 60Q86 58 91 53" fill="none" stroke="#8b515b" stroke-width="5.6" />
+<path d="M82 32Q92 40 83 47Q77 51 70 49Q65 49 66 55Q66 61 76 60Q86 58 91 53" fill="none" stroke="#f2c2a3" stroke-width="2" transform="translate(-1 -1.8)"/>
+<path d="M90 68Q84 65 79 69Q74 76 66 70Q55 65 52 77Q51 83 59 83" fill="none" stroke="#8b515b" stroke-width="5.6" />
+<path d="M90 68Q84 65 79 69Q74 76 66 70Q55 65 52 77Q51 83 59 83" fill="none" stroke="#f2c2a3" stroke-width="2" transform="translate(-1 -1.8)"/>
+<path d="M83 79Q78 75 73 80L69 84" fill="none" stroke="#8b515b" stroke-width="5.6" />
+<path d="M83 79Q78 75 73 80L69 84" fill="none" stroke="#f2c2a3" stroke-width="2" transform="translate(-1 -1.8)"/>
+</g>
+</svg>

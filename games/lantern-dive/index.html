@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#05080e" />
+  <title>Lantern Dive · Reef Originals</title>
+</head>
+<body>
+  <div id="game">
+    <div class="hud">
+      <div class="topbar column" id="topbar" hidden>
+        <span class="chip" id="depth" aria-live="off">0 m</span>
+        <span class="chip" id="pearls" title="Glow pearls">◉ 0</span>
+        <button class="icon-btn" id="pauseBtn" aria-label="Pause">❚❚</button>
+      </div>
+      <div class="hint" id="hint" hidden>Tap or press Space to turn · Hold to dive faster</div>
+      <div class="toast" id="toast" hidden></div>
+
+      <section class="screen" id="menu">
+        <div class="card">
+          <h1 class="title">Lantern Dive</h1>
+          <p class="sub">Guide Pip down the Sunken Trench. Your lantern is fading, and glow pearls keep it lit.</p>
+          <div class="stat">
+            <div><b id="bestDepth">0 m</b><span>Best dive</span></div>
+            <div><b id="bank">0</b><span>Pearls saved</span></div>
+          </div>
+          <div class="row">
+            <button class="btn primary" id="play">Dive</button>
+            <button class="btn" id="daily">Daily Dive</button>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn ghost" id="shopBtn">Tackle Shop</button>
+            <button class="btn ghost" id="settingsBtn">Settings</button>
+          </div>
+          <p class="small" id="dailyNote" style="margin-top:14px"></p>
+        </div>
+      </section>
+
+      <section class="screen" id="shop" hidden>
+        <div class="card">
+          <h2 class="title" style="font-size:32px">Tackle Shop</h2>
+          <p class="sub">Spend pearls on gear. Upgrades last forever; supplies last one dive.</p>
+          <p><b id="shopBank">0</b> <span class="small">pearls</span></p>
+          <div class="shop" id="shopList"></div>
+          <button class="btn primary" id="shopDone">Done</button>
+        </div>
+      </section>
+
+      <section class="screen" id="settings" hidden>
+        <div class="card">
+          <h2 class="title" style="font-size:32px">Settings</h2>
+          <label class="toggle">Sound <input type="checkbox" id="optSound" checked /></label>
+          <label class="toggle">Music <input type="checkbox" id="optMusic" checked /></label>
+          <label class="toggle">Reduced motion <input type="checkbox" id="optMotion" /></label>
+          <label class="toggle">Brighter darkness (easier to see) <input type="checkbox" id="optBright" /></label>
+          <div class="row" style="margin-top:16px"><button class="btn primary" id="settingsDone">Done</button></div>
+        </div>
+      </section>
+
+      <section class="screen" id="paused" hidden>
+        <div class="card">
+          <h2 class="title" style="font-size:32px">Paused</h2>
+          <div class="row">
+            <button class="btn primary" id="resume">Resume</button>
+            <button class="btn" id="quit">End dive</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="over" hidden>
+        <div class="card">
+          <h2 class="title" style="font-size:34px" id="overTitle">The lantern dims</h2>
+          <p class="sub" id="overSub"></p>
+          <div class="stat">
+            <div><b id="overDepth">0 m</b><span>Depth</span></div>
+            <div><b id="overPearls">0</b><span>Pearls found</span></div>
+            <div><b id="overBest">0 m</b><span>Best</span></div>
+          </div>
+          <div class="row">
+            <button class="btn primary" id="again">Dive again</button>
+            <button class="btn" id="overShop">Tackle Shop</button>
+            <button class="btn ghost" id="overMenu">Menu</button>
+          </div>
+          <div class="row" style="margin-top:10px"><button class="btn ghost" id="feedback" hidden>Send feedback to the maker</button></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

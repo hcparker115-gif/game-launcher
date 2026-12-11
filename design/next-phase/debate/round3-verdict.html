@@ -1,0 +1,94 @@
+<title>Round 3 Verdict</title>
+<meta name="claude:search" content="Round 3 of the Claude and GPT debate over The Reef game hub's Steam-inspired features. GPT attacked eight features and proposed eight alternatives; a neutral judge kept all eight with fixes, passed two GPT options in full and four in part, and put two on the back burner. Deep sea blue page with brass, sapphire and ember accents.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a decision record for the owner. IDEA: a scorecard of a debate. Same chart palette as the round-2 verdict. */
+:root{color-scheme:dark;--bg:#07101b;--panel:#0d1b2b;--line:#1f3550;--ink:#e9e4d8;--muted:#9fb0c4;--sap:#3d7bff;--glass:#5fd3c6;--brass:#c9a45c;--ember:#ff8a3d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#07101b}}
+:root[data-theme="dark"]{--bg:#07101b}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);max-width:20ch}
+h2{font-size:clamp(21px,2.5vw,28px);margin-bottom:16px}
+p{margin:0 0 12px;max-width:72ch}
+.lead{font-size:18px;margin-top:16px;max-width:64ch}
+.muted{color:var(--muted)}
+.tally{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.tally div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.tally b{font-family:Cinzel,serif;font-size:26px;display:block;color:var(--brass)}
+.tally span{font-size:13px;color:var(--muted)}
+.hero{background:linear-gradient(180deg,#0a1a2c,#050b14);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{font-size:14.5px;color:var(--muted);margin:0}
+.card .fix{margin-top:8px;font-size:13.5px;color:var(--glass)}
+.tag{display:inline-block;font-size:12px;padding:1px 9px;border-radius:999px;border:1px solid var(--line);margin-bottom:8px}
+.tag.pass{color:var(--glass);border-color:#23605a}.tag.part{color:#9cc0ff;border-color:#2d4f86}.tag.fail{color:var(--ember);border-color:#7a4320}
+.burn{border-color:#7a4320;background:linear-gradient(180deg,#1d130c,var(--panel))}
+.burn h3{color:var(--ember)}
+footer{color:var(--muted);font-size:14px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid,.grid3{grid-template-columns:1fr}}
+</style>
+
+<section class="band">
+  <div class="wrap">
+    <h1>All eight features stay. Six GPT ideas made it in.</h1>
+    <p class="lead">GPT attacked the Steam-inspired features and proposed eight alternatives. Claude defended the list and conceded the real bugs. A neutral judge (Sonnet) ruled on each item. Everything that passed is built and running on thereef.games.</p>
+    <div class="tally">
+      <div><b>8 / 8</b><span>Claude features kept</span></div>
+      <div><b>2</b><span>GPT options passed</span></div>
+      <div><b>4</b><span>passed in part</span></div>
+      <div><b>2</b><span>back burner</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band hero" aria-labelledby="new-h">
+  <div class="wrap">
+    <h2 id="new-h">GPT's options, now on the site</h2>
+    <div class="grid">
+      <div class="card"><span class="tag pass">Passed</span><h3>Report, fix, retest</h3><p>Players report a problem from the game page or straight from a game's feedback button. Each report is tied to the exact build. The team's inbox marks it fixed in a newer build, and the reporter gets a "Fixes to confirm" prompt with Fixed or Still broken.</p><p class="fix">Tested end to end: report → mark fixed → reporter confirms.</p></div>
+      <div class="card"><span class="tag pass">Passed</span><h3>Credits &amp; AI disclosure</h3><p>Every build carries who made what and how AI was used. The release's credits show on the game page.</p></div>
+      <div class="card"><span class="tag part">In part</span><h3>Playtest calls</h3><p>A test build can carry one question, a time estimate and a deadline. Testers see it on the game page and in their Library. Test saves stay apart from real progress.</p></div>
+      <div class="card"><span class="tag part">In part</span><h3>Release history</h3><p>Only the build-keyed follow feed, which shows each approved release and any rollback reason.</p></div>
+      <div class="card"><span class="tag part">In part</span><h3>Browser preflight</h3><p>Each Clean build gets a stored static check for missing files and site-absolute paths. A build that fails it loses its Play button and badge; the team sees why. No manual checklist.</p></div>
+      <div class="card"><span class="tag part">In part</span><h3>Release recovery</h3><p>Re-releasing an older build asks for a reason, which followers see. Builds can carry a save-compatibility note.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="kept-h">
+  <div class="wrap">
+    <h2 id="kept-h">Claude's features, kept with their fixes</h2>
+    <div class="grid3">
+      <div class="card"><h3>Reef Cloud saves</h3><p>Saves follow you between devices.</p><p class="fix">Fix: per-user cache, separate test channel, failed saves retried.</p></div>
+      <div class="card"><h3>Playtime &amp; Recently played</h3><p>Visible-tab time only.</p><p class="fix">Fix: two tabs no longer double-count.</p></div>
+      <div class="card"><h3>Pod reviews</h3><p>Per-version scores and dev replies.</p><p class="fix">Fix: cards show a score only at 3+ reviews.</p></div>
+      <div class="card"><h3>Achievements</h3><p>Popups, checklist, rarity.</p><p class="fix">Fix: correct rarity denominator, hidden names masked.</p></div>
+      <div class="card"><h3>Leaderboards</h3><p>Labelled as game-reported.</p><p class="fix">Fix: release-only scores, a new daily board each day (games v1.1.1).</p></div>
+      <div class="card"><h3>Follow &amp; updates</h3><p>Releases from followed games.</p><p class="fix">Fix: respects access and takedowns.</p></div>
+      <div class="card"><h3>Popular in The Pod</h3><p>Plus the "Plays in browser" badge.</p><p class="fix">Fix: needs 2+ players and 5+ min this week.</p></div>
+      <div class="card"><h3>Profile stats</h3><p>Playtime, achievements, reviews.</p><p class="fix">Fix: an opt-out toggle; staff still see it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="burn-h">
+  <div class="wrap">
+    <h2 id="burn-h">Back burner</h2>
+    <div class="grid">
+      <div class="card burn"><span class="tag fail">Failed</span><h3>Underplayed showcase</h3><p>With only a handful of games, a "needs players" shelf is the whole catalog. Worth revisiting once the Pod has a few dozen games.</p></div>
+      <div class="card burn"><span class="tag fail">Failed</span><h3>Pod play nights</h3><p>Scheduling belongs in Discord for now. Comes back with the multiplayer pilot.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap"><p>Round 3 · 10 December 2026 · Debate files: round3-gpt-case.md, round3-claude-defense.md</p></div></footer>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id="brass" x2=".48" y2="1"><stop offset="0" stop-color="#ffe5a0"/><stop offset="0.34" stop-color="#d2ab65"/><stop offset="0.72" stop-color="#976d34"/><stop offset="1" stop-color="#573f2e"/></linearGradient><linearGradient id="glass" x2=".48" y2="1"><stop offset="0" stop-color="#f0fcff"/><stop offset="0.34" stop-color="#96eaff"/><stop offset="0.72" stop-color="#4389ea"/><stop offset="1" stop-color="#254190"/></linearGradient></defs>
+<path d="M17 65L30 40L24 14L31 9L40 36L60 12L66 13L49 43L31 58Z" fill="url(#glass)" stroke="#102130" stroke-width="2.5" />
+<path d="M20 60L39 40L30 15M43 36L61 16" fill="none" stroke="#e0f9f8" stroke-width="2.3" />
+<path d="M17 65L27 48L36 55L23 68Z" fill="url(#brass)" stroke="#102130" stroke-width="2" />
+</svg>

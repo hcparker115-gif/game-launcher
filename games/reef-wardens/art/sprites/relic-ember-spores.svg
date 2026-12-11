@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id="lamp" x2=".48" y2="1"><stop offset="0" stop-color="#fffad0"/><stop offset="0.34" stop-color="#ffda83"/><stop offset="0.72" stop-color="#ff9c4d"/><stop offset="1" stop-color="#a65e32"/></linearGradient><linearGradient id="rust" x2=".48" y2="1"><stop offset="0" stop-color="#ffd19c"/><stop offset="0.34" stop-color="#e89a68"/><stop offset="0.72" stop-color="#b46549"/><stop offset="1" stop-color="#77463d"/></linearGradient></defs>
+<path d="M22 58Q22 44 36 40Q48 36 55 21M35 44Q37 31 29 24M42 41Q56 43 59 54" fill="none" stroke="#b29c72" stroke-width="4" />
+<path d="M13 61Q12 51 23 47Q32 51 29 60Q25 66 19 66Z" fill="url(#rust)" stroke="#102130" stroke-width="2" />
+<path d="M21 23Q22 13 29 7Q31 16 39 21Q40 31 31 34Q21 33 21 23Z" fill="url(#lamp)" stroke="#102130" stroke-width="2" />
+<path d="M46 23Q44 13 56 6Q55 14 63 18Q67 28 56 32Q49 32 46 23Z" fill="url(#lamp)" stroke="#102130" stroke-width="2" />
+<circle cx="60" cy="55" r="8" fill="url(#lamp)" stroke="#102130" stroke-width="2"/>
+<circle cx="54" cy="17" r="2.6" fill="#e9e4d8" stroke="none" stroke-width="1"/>
+</svg>

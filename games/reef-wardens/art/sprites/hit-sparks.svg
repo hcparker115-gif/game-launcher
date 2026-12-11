@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id="lamp" x2=".48" y2="1"><stop offset="0" stop-color="#fffad0"/><stop offset="0.34" stop-color="#ffda83"/><stop offset="0.72" stop-color="#ff9c4d"/><stop offset="1" stop-color="#a65e32"/></linearGradient></defs>
+<path d="M28 38L14 26L22 28L15 13L30 25L36 8L36 25L50 20L39 32L49 37L36 36L34 51Z" fill="url(#lamp)" stroke="#975837" stroke-width="1.2" />
+<path d="M7 21L15 23L10 18ZM47 10L43 17L49 14ZM45 47L49 53L51 50Z" fill="#e9e4d8" stroke="none" stroke-width="2" />
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="32" viewBox="0 0 128 32" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id="steel" x2=".48" y2="1"><stop offset="0" stop-color="#d3e0df"/><stop offset="0.34" stop-color="#81969f"/><stop offset="0.72" stop-color="#405461"/><stop offset="1" stop-color="#243744"/></linearGradient></defs>
+<path d="M4 11L13 7L31 8L39 6L111 5L123 8L116 14L123 16L115 22L81 23L15 26L4 23L11 18Z" fill="#795745" stroke="#102130" stroke-width="2" />
+<path d="M12 13L111 8L101 12L22 18Z" fill="#b48c67" stroke="none" stroke-width="2" />
+<path d="M12 9L30 10L40 8L110 7" fill="none" stroke="#d1ae84" stroke-width="1.5" />
+<path d="M29 21L62 17L80 17M91 20L110 18" fill="none" stroke="#493d37" stroke-width="1.5" />
+<path d="M25 6l7 -.5 2 18 -7 1Z" fill="url(#steel)" stroke="#102130" stroke-width="2" />
+<circle cx="29" cy="12" r="1.4" fill="#d8e0d8" stroke="none" stroke-width="1"/>
+<path d="M92 6l7 -.5 2 18 -7 1Z" fill="url(#steel)" stroke="#102130" stroke-width="2" />
+<circle cx="96" cy="12" r="1.4" fill="#d8e0d8" stroke="none" stroke-width="1"/>
+</svg>

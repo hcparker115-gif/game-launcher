@@ -152,3 +152,19 @@ html[data-paused] .sparks i, html[data-paused] .arrival { animation: none !impor
   .silver { background: none; color: CanvasText; filter: none; }
   .btn, .pill { border: 1px solid ButtonText; }
 }
+
+/* ---- Soundings HUD (components/shell.tsx) ---- */
+@layer components {
+  .hud-tab { position: relative; display: inline-flex; align-items: center; gap: .3rem; height: 4rem; padding: 0 .85rem; font-size: .92rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
+  .hud-tab:hover { color: var(--text); }
+  .hud-tab.is-active { color: var(--text); }
+  .hud-tab.is-active::after { content: ""; position: absolute; left: .85rem; right: .85rem; bottom: 0; height: 2px; background: var(--accent); }
+  .hud-pop { position: absolute; top: calc(100% + 6px); z-index: 50; padding: .4rem; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface-1); box-shadow: var(--shadow-dialog); }
+  .hud-pop-item { display: flex; align-items: center; gap: .7rem; min-height: 44px; padding: 0 .75rem; border-radius: var(--radius-control); font-size: .92rem; font-weight: 600; color: var(--text-muted); text-align: left; }
+  .hud-pop-item:hover, .hud-pop-item[aria-current="page"] { background: var(--surface-2); color: var(--text); }
+  .hud-btab { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 62px; font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
+  .hud-btab.is-active { color: var(--accent); }
+  .hud-btab.is-active::before { content: ""; position: absolute; top: 0; width: 28px; height: 2px; background: var(--accent); }
+  .kbd { font-family: var(--font-mono); font-size: 11px; line-height: 1.5; padding: 0 5px; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 3px; color: var(--text-muted); }
+}
+

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="120" viewBox="0 0 176 120" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id="steel" x2=".48" y2="1"><stop offset="0" stop-color="#d3e0df"/><stop offset="0.34" stop-color="#81969f"/><stop offset="0.72" stop-color="#405461"/><stop offset="1" stop-color="#243744"/></linearGradient><linearGradient id="basalt" x2=".48" y2="1"><stop offset="0" stop-color="#8b9ea9"/><stop offset="0.34" stop-color="#516574"/><stop offset="0.72" stop-color="#344957"/><stop offset="1" stop-color="#202c39"/></linearGradient><linearGradient id="rust" x2=".48" y2="1"><stop offset="0" stop-color="#ffd19c"/><stop offset="0.34" stop-color="#e89a68"/><stop offset="0.72" stop-color="#b46549"/><stop offset="1" stop-color="#77463d"/></linearGradient></defs>
+<path d="M38 52l-7 -14 -11 -6 -5 -8 9 2 14 8 7 14Z" fill="url(#steel)" stroke="#102130" stroke-width="2" />
+<path d="M53 52l-7 -14 -8 -6 -5 -8 9 2 11 8 7 14Z" fill="url(#steel)" stroke="#102130" stroke-width="2" />
+<path d="M68 52l-7 -14 -5 -6 -5 -8 9 2 8 8 7 14Z" fill="url(#steel)" stroke="#102130" stroke-width="2" />
+<path d="M83 52l-7 -14 -8 -6 -5 -8 9 2 11 8 7 14Z" fill="url(#steel)" stroke="#102130" stroke-width="2" />
+<path d="M98 52l-7 -14 -11 -6 -5 -8 9 2 14 8 7 14Z" fill="url(#steel)" stroke="#102130" stroke-width="2" />
+<g transform="translate(0 120) scale(1 -1)">
+<path d="M38 52l-7 -14 -11 -6 -5 -8 9 2 14 8 7 14Z" fill="url(#steel)" stroke="#102130" stroke-width="2" />
+<path d="M53 52l-7 -14 -8 -6 -5 -8 9 2 11 8 7 14Z" fill="url(#steel)" stroke="#102130" stroke-width="2" />
+<path d="M68 52l-7 -14 -5 -6 -5 -8 9 2 8 8 7 14Z" fill="url(#steel)" stroke="#102130" stroke-width="2" />
+<path d="M83 52l-7 -14 -8 -6 -5 -8 9 2 11 8 7 14Z" fill="url(#steel)" stroke="#102130" stroke-width="2" />
+<path d="M98 52l-7 -14 -11 -6 -5 -8 9 2 14 8 7 14Z" fill="url(#steel)" stroke="#102130" stroke-width="2" />
+</g>
+<path d="M9 56L22 48L40 36Q66 23 96 30L125 35L137 48V71L123 84L98 90Q67 96 41 85L23 73Z" fill="url(#basalt)" stroke="#102130" stroke-width="3" />
+<path d="M25 60l7 -16 12 -3 5 6 -4 12 4 12 -7 7 -10 -4Z" fill="url(#rust)" stroke="#102130" stroke-width="2.2" />
+<path d="M28 55l6 -8 9 -3" fill="none" stroke="#c5ae97" stroke-width="2.1" />
+<path d="M41 60l7 -18 12 -3 5 6 -4 14 4 14 -7 7 -10 -4Z" fill="url(#basalt)" stroke="#102130" stroke-width="2.2" />
+<path d="M44 55l6 -10 9 -3" fill="none" stroke="#c5ae97" stroke-width="2.1" />
+<path d="M57 60l7 -20 12 -3 5 6 -4 16 4 16 -7 7 -10 -4Z" fill="url(#rust)" stroke="#102130" stroke-width="2.2" />
+<path d="M60 55l6 -12 9 -3" fill="none" stroke="#c5ae97" stroke-width="2.1" />
+<path d="M73 60l7 -22 12 -3 5 6 -4 18 4 18 -7 7 -10 -4Z" fill="url(#basalt)" stroke="#102130" stroke-width="2.2" />
+<path d="M76 55l6 -14 9 -3" fill="none" stroke="#c5ae97" stroke-width="2.1" />
+<path d="M89 60l7 -24 12 -3 5 6 -4 20 4 20 -7 7 -10 -4Z" fill="url(#rust)" stroke="#102130" stroke-width="2.2" />
+<path d="M92 55l6 -16 9 -3" fill="none" stroke="#c5ae97" stroke-width="2.1" />
+<path d="M105 41L122 31L140 40L144 53L132 61L142 72L137 82L120 89L104 78L111 59Z" fill="url(#rust)" stroke="#102130" stroke-width="3" />
+<ellipse cx="138" cy="60" rx="15" ry="14" fill="#241e28" stroke="#102130" stroke-width="2"/>
+<g transform="rotate(0 125 48)">
+<path d="M124 48Q127 35 138 32L159 34L171 41L158 42L153 47L146 45L141 51L134 50L130 55Z" fill="url(#steel)" stroke="#102130" stroke-width="2.2" />
+<path d="M132 40Q143 32 155 37" fill="none" stroke="#d6e6e5" stroke-width="2.3" />
+<path d="M116 43L128 41L122 47Z" fill="#ff8a3d" stroke="#102130" stroke-width="1.2" />
+</g>
+<g transform="translate(0 120) scale(1 -1)">
+<g transform="rotate(0 125 48)">
+<path d="M124 48Q127 35 138 32L159 34L171 41L158 42L153 47L146 45L141 51L134 50L130 55Z" fill="url(#steel)" stroke="#102130" stroke-width="2.2" />
+<path d="M132 40Q143 32 155 37" fill="none" stroke="#d6e6e5" stroke-width="2.3" />
+<path d="M116 43L128 41L122 47Z" fill="#ff8a3d" stroke="#102130" stroke-width="1.2" />
+</g>
+</g>
+<path d="M112 51L126 55L123 60L126 65L113 70L107 61Z" fill="url(#basalt)" stroke="#102130" stroke-width="1.7" />
+</svg>

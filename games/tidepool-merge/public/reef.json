@@ -1,0 +1,46 @@
+{
+  "achievements": [
+    {
+      "id": "pearl",
+      "name": "First Pearl",
+      "description": "Merge your way to a Pearl.",
+      "hidden": false
+    },
+    {
+      "id": "compass",
+      "name": "True North",
+      "description": "Make a Compass.",
+      "hidden": false
+    },
+    {
+      "id": "great-lantern",
+      "name": "The Great Lantern",
+      "description": "Make the Great Lantern.",
+      "hidden": true
+    },
+    {
+      "id": "triple",
+      "name": "Tidal Cascade",
+      "description": "Make three merges with a single slide.",
+      "hidden": false
+    },
+    {
+      "id": "three-stars",
+      "name": "Perfect Chart",
+      "description": "Earn three stars on any Tide Chart.",
+      "hidden": false
+    },
+    {
+      "id": "last-chart",
+      "name": "Chartmaster",
+      "description": "Clear Tide Chart 30.",
+      "hidden": true
+    },
+    {
+      "id": "daily-pool",
+      "name": "Daily Pool",
+      "description": "Finish a Daily Pool.",
+      "hidden": false
+    }
+  ]
+}

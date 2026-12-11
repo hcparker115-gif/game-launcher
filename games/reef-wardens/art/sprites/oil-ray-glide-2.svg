@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="100" viewBox="0 0 120 100" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id="oil" x2=".48" y2="1"><stop offset="0" stop-color="#94ccdb"/><stop offset="0.34" stop-color="#548eae"/><stop offset="0.72" stop-color="#5d608d"/><stop offset="1" stop-color="#2f3857"/></linearGradient></defs>
+<path d="M71 50C54 56 45 60 29 54Q16 50 5 58Q13 44 32 49Q48 56 67 46Z" fill="url(#oil)" stroke="#102130" stroke-width="1.7" />
+<path d="M113 47Q116 50 112 54L103 58Q95 65 87 71L66 85Q60 84 64 71Q65 65 50 59L41 61L49 52L43 44L51 45Q65 40 64 29Q60 12 67 15L85 28Q94 36 104 41Z" fill="url(#oil)" stroke="#102130" stroke-width="2.4" />
+<path d="M67 19Q84 30 91 37" fill="none" stroke="#b9dbe1" stroke-width="2" />
+<path d="M69 31Q71 38 85 43M68 69Q74 60 86 56" fill="none" stroke="#84b8bb" stroke-width="2.4" />
+<path d="M55 51Q70 38 95 43Q108 45 113 50Q100 58 85 57Q70 56 55 51Z" fill="#555c7c" stroke="none" stroke-width="2" />
+<path d="M68 50Q84 46 99 49" fill="none" stroke="#b59ac4" stroke-width="2.3" />
+<ellipse cx="99" cy="44" rx="3.2" ry="1.7" fill="#e9d2b0" stroke="none" stroke-width="1"/>
+<ellipse cx="99" cy="56" rx="3.2" ry="1.7" fill="#e9d2b0" stroke="none" stroke-width="1"/>
+</svg>

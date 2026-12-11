@@ -1,0 +1,112 @@
+<title>Reef HUD Layouts</title>
+<meta name="claude:search" content="Five site-shell (HUD) layouts for The Reef game launcher, designed by GPT and Claude together: Soundings, Command Rail, Keel Dock, Watch Desk and Chart Index. Each has a 4K browsing frame and a playing frame with a phone inset, plus who proposed it, what it is best for and what it costs. Deep sea blue page with brass accents.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07101b;--panel:#0d1b2b;--line:#1f3550;--ink:#e9e4d8;--muted:#9fb0c4;--sap:#8ccaff;--brass:#c9a45c;--ember:#ffad66;--glass:#5fd3c6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#07101b}}
+:root[data-theme="dark"]{--bg:#07101b}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(26px,4vw,48px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1400px;margin:0 auto}
+h1,h2{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.2vw,48px);max-width:22ch}
+h2{font-size:clamp(22px,2.6vw,30px)}
+p{margin:0 0 10px;max-width:74ch}
+.lead{font-size:18px;margin-top:14px}
+.muted{color:var(--muted)}
+.rank{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px;padding:0;list-style:none}
+.rank li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.rank a{color:var(--ink);text-decoration:none;font-weight:600}
+.rank b{display:block;font-family:Cinzel,serif;color:var(--brass);font-size:22px}
+.rank span{font-size:13px;color:var(--muted)}
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.kit div{border-left:2px solid var(--brass);padding:4px 0 4px 12px;font-size:14.5px;color:var(--muted)}
+.kit b{color:var(--ink);display:block}
+.layout{border-top:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 18px;margin-bottom:6px}
+.num{font-family:Cinzel,serif;font-size:40px;color:var(--brass);line-height:1}
+.who{font-size:12.5px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--glass)}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 14px}
+figure{margin:0}
+figure a{display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:#02060c}
+figure img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+figure a:hover img{transform:scale(1.02)}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.facts div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14.5px;color:var(--muted)}
+.facts b{display:block;color:var(--ink);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.facts .cost b{color:var(--ember)}
+footer{color:var(--muted);font-size:14px}
+@media(max-width:900px){.rank{grid-template-columns:repeat(2,minmax(0,1fr))}.kit,.facts{grid-template-columns:1fr}.shots{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){figure img{transition:none}}
+</style>
+
+<section class="band">
+  <div class="wrap">
+    <h1>Five better HUDs for The Reef</h1>
+    <p class="lead">GPT and Claude each drew up five site-shell layouts without seeing the other's. Four matched almost one for one. Claude built all five as full-size mockups using the site's real colours and game art, and GPT reviewed the build. Every frame is 16:9 at 3840×2160. Click any frame to open it at full size.</p>
+    <ol class="rank">
+      <li><a href="#l1"><b>1</b>Soundings</a><br><span>Best default</span></li>
+      <li><a href="#l2"><b>2</b>Command Rail</a><br><span>Cheapest to ship</span></li>
+      <li><a href="#l3"><b>3</b>Keel Dock</a><br><span>Phones &amp; controllers</span></li>
+      <li><a href="#l4"><b>4</b>Watch Desk</a><br><span>Playtest nights &amp; staff</span></li>
+      <li><a href="#l5"><b>5</b>Chart Index</a><br><span>Most artistic</span></li>
+    </ol>
+    <div class="kit">
+      <div><b>Every layout fixes</b>Fullscreen currently hides Report a problem and the Reef Cloud save status (GPT caught this). All five keep both on screen while you play.</div>
+      <div><b>Every layout adds</b>A Ctrl+K search for games, members, projects and actions, plus one Inbox for fixes to confirm, playtest calls, releases and @mentions.</div>
+      <div><b>Every layout keeps</b>Your name and role, the staff notice, and Claude's "Continue" shortcut back into your last game.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band layout" id="l1"><div class="wrap">
+  <div class="head"><span class="num">1</span><h2>Soundings</h2><span class="who">GPT · matched Claude's Bridge Deck</span></div>
+  <p>One masthead across the top holds the five destinations, search, the Inbox and your account. The sidebar's width goes back to the covers.</p>
+  <div class="shots">
+    <figure><a href="img/1a-soundings-browse.webp" target="_blank" rel="noopener"><img src="img/1a-soundings-browse.webp" alt="Soundings: Browsing with the Inbox drawer open" loading="lazy"></a><figcaption>Browsing with the Inbox drawer open</figcaption></figure>
+    <figure><a href="img/1b-soundings-play.webp" target="_blank" rel="noopener"><img src="img/1b-soundings-play.webp" alt="Soundings: Playing: the masthead shrinks to a 48px session strip. Phone: bottom tabs" loading="lazy"></a><figcaption>Playing: the masthead shrinks to a 48px session strip. Phone: bottom tabs</figcaption></figure>
+  </div>
+  <div class="facts"><div><b>Best for</b>A mixed crowd. Nothing to learn, and everything is one click away.</div><div class="cost"><b>Cost</b>Long names or many staff menus can crowd one row. Pod and Staff fold into More first.</div><div><b>To build</b>Replace shell.tsx's rail with the masthead, then add the Inbox drawer and Ctrl+K.</div></div>
+</div></section>
+<section class="band layout" id="l2"><div class="wrap">
+  <div class="head"><span class="num">2</span><h2>Command Rail</h2><span class="who">Claude · with Chart Folio's object list from GPT</span></div>
+  <p>Keeps today's sidebar but makes it smarter: counts on Chat and Staff, plus a "Jump back in" list of your real games and projects. The top bar becomes the HUD.</p>
+  <div class="shots">
+    <figure><a href="img/2a-rail-browse.webp" target="_blank" rel="noopener"><img src="img/2a-rail-browse.webp" alt="Command Rail: Rail pinned open, with Jump back in" loading="lazy"></a><figcaption>Rail pinned open, with Jump back in</figcaption></figure>
+    <figure><a href="img/2b-rail-play.webp" target="_blank" rel="noopener"><img src="img/2b-rail-play.webp" alt="Command Rail: Playing: the rail turns into a session column. Phone: the rail becomes a 5-tab bar" loading="lazy"></a><figcaption>Playing: the rail turns into a session column. Phone: the rail becomes a 5-tab bar</figcaption></figure>
+  </div>
+  <div class="facts"><div><b>Best for</b>People who already know the site. It's the cheapest change from today.</div><div class="cost"><b>Cost</b>Still spends 272px on navigation when pinned. It collapses to 84px icons.</div><div><b>To build</b>Mostly edits to shell.tsx, with the same Inbox and search as everywhere else.</div></div>
+</div></section>
+<section class="band layout" id="l3"><div class="wrap">
+  <div class="head"><span class="num">3</span><h2>Keel Dock</h2><span class="who">GPT · matched Claude's Sonar Dock</span></div>
+  <p>Navigation lives in a glass dock at the bottom, where a thumb or controller already is. Search and trays open upward from it.</p>
+  <div class="shots">
+    <figure><a href="img/3a-dock-browse.webp" target="_blank" rel="noopener"><img src="img/3a-dock-browse.webp" alt="Keel Dock: Library, with search open above the dock" loading="lazy"></a><figcaption>Library, with search open above the dock</figcaption></figure>
+    <figure><a href="img/3b-dock-play.webp" target="_blank" rel="noopener"><img src="img/3b-dock-play.webp" alt="Keel Dock: Playing: the dock becomes a transport row, and achievements show in its title slot. Phone: Exit, Saving, Report and More under the game" loading="lazy"></a><figcaption>Playing: the dock becomes a transport row, and achievements show in its title slot. Phone: Exit, Saving, Report and More under the game</figcaption></figure>
+  </div>
+  <div class="facts"><div><b>Best for</b>Phones, couch play and controllers.</div><div class="cost"><b>Cost</b>Desktop users have to learn to look down. Pages need bottom padding for the dock.</div><div><b>To build</b>A new dock component, with content padding and safe-area handling.</div></div>
+</div></section>
+<section class="band layout" id="l4"><div class="wrap">
+  <div class="head"><span class="num">4</span><h2>Watch Desk</h2><span class="who">GPT · merged with Claude's Chart Table</span></div>
+  <p>A right-hand watch column keeps your Inbox in view on every page, with a "This game" tab for context. During play it hosts the report form beside the running game.</p>
+  <div class="shots">
+    <figure><a href="img/4a-watch-browse.webp" target="_blank" rel="noopener"><img src="img/4a-watch-browse.webp" alt="Watch Desk: A game page with the watch column" loading="lazy"></a><figcaption>A game page with the watch column</figcaption></figure>
+    <figure><a href="img/4b-watch-play.webp" target="_blank" rel="noopener"><img src="img/4b-watch-play.webp" alt="Watch Desk: Playtest: the report form sits beside the game, which keeps running. Phone: one Inbox bar" loading="lazy"></a><figcaption>Playtest: the report form sits beside the game, which keeps running. Phone: one Inbox bar</figcaption></figure>
+  </div>
+  <div class="facts"><div><b>Best for</b>Playtest nights, moderators and busy teams.</div><div class="cost"><b>Cost</b>Takes 380px from the covers and can make browsing feel like a task list. It collapses and remembers your choice.</div><div><b>To build</b>A second column in the shell, with the report form moved into a side pane.</div></div>
+</div></section>
+<section class="band layout" id="l5"><div class="wrap">
+  <div class="head"><span class="num">5</span><h2>Chart Index</h2><span class="who">GPT · merged with Claude's Periscope</span></div>
+  <p>Pages get the whole screen and a thin location bar. One Index button opens a full nautical-chart map of the site, with your Inbox and recent games.</p>
+  <div class="shots">
+    <figure><a href="img/5a-index-open.webp" target="_blank" rel="noopener"><img src="img/5a-index-open.webp" alt="Chart Index: The Index open over Library" loading="lazy"></a><figcaption>The Index open over Library</figcaption></figure>
+    <figure><a href="img/5b-index-play.webp" target="_blank" rel="noopener"><img src="img/5b-index-play.webp" alt="Chart Index: Playing: one floating strip with Exit, Cloud, Report and Index. Phone: art first" loading="lazy"></a><figcaption>Playing: one floating strip with Exit, Cloud, Report and Index. Phone: art first</figcaption></figure>
+  </div>
+  <div class="facts"><div><b>Best for</b>Showing off the art, and first-time members finding their way.</div><div class="cost"><b>Cost</b>Routine trips take two clicks. Search and Inbox stay one click away to make up for it.</div><div><b>To build</b>A full-screen Index sheet, and the page chrome reduced to one bar.</div></div>
+</div></section>
+
+<footer class="band"><div class="wrap"><p>Source files: design/next-phase/hud. GPT's proposals are in gpt-proposals.md and Claude's notes in claude-notes.md, merged in merged-plan.md. The mockups are generated by build.mjs.</p></div></footer>

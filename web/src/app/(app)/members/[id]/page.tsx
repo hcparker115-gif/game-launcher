@@ -10,6 +10,8 @@ import { db } from "@/lib/db";
 import { visibleGames } from "@/lib/queries";
 import { getUser, requireUser } from "@/lib/session";
 import { effectiveRole, ROLE_LABEL } from "@/lib/staff";
+import { fmtPlaytime } from "@/lib/play-data";
+import { setPlayActivityVisible } from "@/app/play-actions";
 
 /** The member, if this viewer may see their page (suspended members: staff only). Shared by metadata and page. */
 const loadMember = cache(async (id: string, viewerIsStaff: boolean) => {
@@ -36,7 +38,23 @@ export default async function MemberPage({ params }: PageProps<"/members/[id]">)
   const role = effectiveRole(member);
 
   // Only games the viewer could see anyway.
-  const games = (await visibleGames(viewer.id)).filter((g) => g.ownerId === member.id);
+  const visible = await visibleGames(viewer.id);
+  const games = visible.filter((g) => g.ownerId === member.id);
+  // Play stats, only counting games this viewer can see.
+  // Members can hide their activity; they and staff still see it.
+  const showActivity = member.showPlayActivity || isMe || viewer.isStaff;
+  const visibleIds = showActivity ? visible.map((g) => g.id) : [];
+  const [played, unlocks, reviewCount] = await Promise.all([
+    db.playSession.aggregate({ where: { userId: member.id, gameId: { in: visibleIds } }, _sum: { seconds: true } }),
+    db.userAchievement.findMany({
+      where: { userId: member.id, achievement: { gameId: { in: visibleIds } } },
+      include: { achievement: { include: { game: { select: { title: true, slug: true } } } } },
+      orderBy: { unlockedAt: "desc" },
+    }),
+    db.review.count({ where: { userId: member.id, hiddenAt: null, gameId: { in: visibleIds } } }),
+  ]);
+  // A hidden achievement stays a secret unless the viewer has unlocked it too.
+  const viewerUnlocked = new Set(isMe ? unlocks.map((u) => u.achievementId) : (await db.userAchievement.findMany({ where: { userId: viewer.id, achievementId: { in: unlocks.map((u) => u.achievementId) } }, select: { achievementId: true } })).map((u) => u.achievementId));
 
   return (
     <div className="space-y-8">
@@ -102,10 +120,25 @@ export default async function MemberPage({ params }: PageProps<"/members/[id]">)
             <h2>At a glance</h2>
             <dl className="mt-3 grid grid-cols-2 gap-3 text-sm">
               <div><dt className="text-muted">Games</dt><dd className="display text-2xl">{games.length}</dd></div>
+              {showActivity ? (
+                <>
+                  <div><dt className="text-muted">Played</dt><dd className="display text-2xl">{fmtPlaytime(played._sum.seconds ?? 0)}</dd></div>
+                  <div><dt className="text-muted">Achievements</dt><dd className="display text-2xl">{unlocks.length}</dd></div>
+                  <div><dt className="text-muted">Reviews</dt><dd className="display text-2xl">{reviewCount}</dd></div>
+                </>
+              ) : null}
               {isMe || viewer.isStaff ? (
                 <div><dt className="text-muted">Projects started</dt><dd className="display text-2xl">{await db.project.count({ where: { ownerId: member.id } })}</dd></div>
               ) : null}
             </dl>
+            {isMe ? (
+              <form action={setPlayActivityVisible.bind(null, !member.showPlayActivity)} className="mt-4 border-t border-line pt-3">
+                <button className="btn btn-sm" aria-pressed={member.showPlayActivity}>
+                  <Icon name={member.showPlayActivity ? "eyeOff" : "check"} size={14} /> {member.showPlayActivity ? "Hide my play activity from others" : "Show my play activity to others"}
+                </button>
+                <p className="mt-1 text-xs text-muted">{member.showPlayActivity ? "Others can see your playtime, achievements and review count." : "Only you and staff see your playtime and achievements."}</p>
+              </form>
+            ) : null}
             {viewer.isStaff ? (
               <p className="mono mt-4 border-t border-line pt-3 text-xs text-muted">
                 Staff view · Discord {member.discordId ?? "none"} · <Link className="link" href={`/admin/log?user=${member.id}`}>activity</Link> · <Link className="link" href={`/admin/members?q=${encodeURIComponent(member.name ?? member.id)}`}>manage</Link>
@@ -119,6 +152,22 @@ export default async function MemberPage({ params }: PageProps<"/members/[id]">)
               </div>
             ) : null}
           </section>
+          {unlocks.length ? (
+            <section className="card card-pad">
+              <h2>Recent achievements</h2>
+              <ul className="mt-3 space-y-3">
+                {unlocks.slice(0, 6).map((u) => (
+                  <li key={u.achievementId} className="flex items-start gap-3 text-sm">
+                    <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-[4px] border border-[var(--ember)] text-[var(--ember)]"><Icon name="star" size={14} /></span>
+                    <div className="min-w-0">
+                      <p className="font-semibold">{u.achievement.hidden && !viewerUnlocked.has(u.achievementId) ? "Hidden achievement" : u.achievement.name}</p>
+                      <p className="mono text-xs text-muted"><Link href={`/games/${u.achievement.game.slug}`} className="hover:text-accent">{u.achievement.game.title}</Link></p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
         </aside>
       </div>
     </div>

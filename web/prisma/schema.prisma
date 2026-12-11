@@ -31,6 +31,8 @@ model User {
   lastSeenAt    DateTime?
   /// Bumped on suspension; sign-in cookies carrying an older value stop working.
   sessionVersion Int      @default(0)
+  // Show playtime, achievements and review count on this member's profile.
+  showPlayActivity Boolean @default(true)
   // Approved profile artwork (Artwork ids). Only ever set by an approval.
   bannerArtId   String?
   sideArtId     String?
@@ -51,6 +53,17 @@ model User {
   activities   Activity[]
   artUploads   Artwork[]       @relation("ArtUploader")
   profileArt   Artwork[]       @relation("ProfileArt")
+  playSessions PlaySession[]
+  cloudSaves   CloudSave[]
+  reviews      Review[]
+  reviewVotes  ReviewVote[]
+  achievements UserAchievement[]
+  follows      Follow[]
+  scores       Score[]
+  reports      Report[]
+  gameNotes    GameNote[]
+  posts        Post[]
+  deviceVotes  DeviceVote[]
 }
 
 model Account {
@@ -137,6 +150,15 @@ model Game {
   keys        AccessKey[]
   activities  Activity[]
   artwork     Artwork[]
+  playSessions PlaySession[]
+  cloudSaves  CloudSave[]
+  reviews     Review[]
+  achievements Achievement[]
+  followers   Follow[]
+  scores      Score[]
+  reports     Report[]
+  notes       GameNote[]
+  posts       Post[]
 }
 
 model Build {
@@ -165,6 +187,25 @@ model Build {
   // any real detection still quarantines it.
   scanOverrideAt   DateTime?
   scanOverrideById String?
+  // Maker-declared credits and generative-AI disclosure for this build (plain text).
+  credits      String    @default("")
+  aiDisclosure String    @default("")
+  // Playtest ask for a test build: what to look at, how long, until when.
+  playtestQuestion String    @default("")
+  playtestMinutes  Int?
+  playtestUntil    DateTime?
+  // Browser preflight (JSON {ok, missing[], checked}) and release notes for rollbacks.
+  preflight     String   @default("")
+  releaseReason String   @default("")
+  saveNote      String   @default("")
+  // Launcher add-ons (Dec 2026). First Move: JSON {goal, controls: [[input, action]] (max 3), unit, min, max}.
+  firstMove     String   @default("")
+  // JSON string[] of launch options the build honours: mute | motion | bigtext.
+  supports      String   @default("[]")
+  // Team-declared device support, JSON {phone|controller|keyboard|tv|lowend: "ready"|"playable"|"no"}.
+  devices       String   @default("{}")
+  // JSON string[] of accessibility tags (see lib/addons.ts).
+  access        String   @default("[]")
   uploaderId  String
   uploader    User     @relation(fields: [uploaderId], references: [id])
   createdAt   DateTime @default(now())
@@ -172,6 +213,10 @@ model Build {
   steps       ScanStep[]
   findings    ScanFinding[]
   downloads   Download[]
+  reports     Report[]     @relation("ReportBuild")
+  fixedReports Report[]    @relation("ReportFix")
+  deviceVotes  DeviceVote[]
+  posts        Post[]
 
   @@index([scanStatus])
 }
@@ -379,6 +424,8 @@ model Artwork {
   // sha256 of the uploaded original (for spotting repeat uploads of rejected art).
   sha256        String
   reviewNote    String    @default("")
+  // Gameplay stills only: the caption under the frame.
+  caption       String    @default("")
   reviewedById  String?
   reviewedAt    DateTime?
   createdAt     DateTime  @default(now())
@@ -386,4 +433,209 @@ model Artwork {
   @@index([status, createdAt])
   @@index([gameId, kind, status])
   @@index([profileUserId, kind, status])
+}
+// ---------- Play (browser play, Reef Cloud, reviews, achievements) ----------
+
+// One stretch of browser play. The player page sends a heartbeat while the tab is
+// visible; each beat adds at most 45s, so a left-open tab can't farm hours.
+model PlaySession {
+  id        String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gameId    String
+  game      Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  buildId   String
+  version   String
+  seconds   Int      @default(0)
+  startedAt DateTime @default(now())
+  lastBeatAt DateTime @default(now())
+
+  @@index([userId, lastBeatAt])
+  @@index([gameId, lastBeatAt])
+}
+
+// Reef Cloud: a browser game's saves (JSON map of key -> string), one row per player per game.
+model CloudSave {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gameId    String
+  game      Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  // "release" or "test": candidate builds never touch release progress.
+  channel   String   @default("release")
+  data      String   @default("{}")
+  bytes     Int      @default(0)
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, gameId, channel])
+}
+
+model Review {
+  id           String    @id @default(cuid())
+  gameId       String
+  game         Game      @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recommended  Boolean
+  body         String
+  // Stamped when written or edited: the version reviewed and playtime at that moment.
+  version      String    @default("")
+  playSeconds  Int       @default(0)
+  helpful      Int       @default(0)
+  devReply     String    @default("")
+  devReplyById String?
+  devReplyAt   DateTime?
+  hiddenAt     DateTime?
+  hiddenById   String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  votes ReviewVote[]
+
+  @@unique([gameId, userId])
+  @@index([gameId, createdAt])
+}
+
+model ReviewVote {
+  reviewId  String
+  review    Review   @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([reviewId, userId])
+}
+
+// Declared by the released build's reef.json; games unlock them through the player page.
+model Achievement {
+  id          String  @id @default(cuid())
+  gameId      String
+  game        Game    @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  key         String
+  name        String
+  description String  @default("")
+  hidden      Boolean @default(false)
+  order       Int     @default(0)
+
+  unlocks UserAchievement[]
+
+  @@unique([gameId, key])
+}
+
+model UserAchievement {
+  userId        String
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievementId String
+  achievement   Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+  version       String      @default("")
+  unlockedAt    DateTime    @default(now())
+
+  @@id([userId, achievementId])
+  @@index([userId, unlockedAt])
+}
+
+// Follow a game: its updates show up in your library.
+model Follow {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gameId    String
+  game      Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, gameId])
+}
+
+// Leaderboards: each player's best per game mode, as reported by the game (higher wins).
+model Score {
+  id        String   @id @default(cuid())
+  gameId    String
+  game      Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mode      String
+  value     Int
+  label     String   @default("")
+  version   String   @default("")
+  updatedAt DateTime @updatedAt
+
+  @@unique([gameId, userId, mode])
+  @@index([gameId, mode, value])
+}
+
+// Report, fix, retest: a member's report against one exact build. The team marks
+// it fixed in a later build and the reporter confirms (or reopens) it.
+model Report {
+  id          String    @id @default(cuid())
+  gameId      String
+  game        Game      @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  buildId     String
+  build       Build     @relation("ReportBuild", fields: [buildId], references: [id], onDelete: Cascade)
+  version     String
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // enum: BUG | IDEA | OTHER
+  kind        String    @default("BUG")
+  expected    String    @default("")
+  happened    String
+  // Optional details the game offered (JSON), shown to the reporter before sending.
+  context     String    @default("")
+  // enum: OPEN | FIXED | CONFIRMED | WONTFIX
+  status      String    @default("OPEN")
+  fixedInBuildId String?
+  fixedIn     Build?    @relation("ReportFix", fields: [fixedInBuildId], references: [id], onDelete: SetNull)
+  fixNote     String    @default("")
+  taskId      String?
+  closedAt    DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([gameId, status, createdAt])
+  @@index([userId, status])
+}
+
+// ---------- Launcher add-ons (Dec 2026) ----------
+
+// Session notes: one private note per member per game, written beside the player.
+model GameNote {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gameId    String
+  game      Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  body      String   @default("")
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, gameId])
+}
+
+// Devlogs and patch notes on a game's News section; followers get them in the Inbox.
+model Post {
+  id        String   @id @default(cuid())
+  gameId    String
+  game      Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  // enum: DEVLOG | PATCH
+  kind      String   @default("DEVLOG")
+  title     String
+  body      String
+  // Patch notes belong to a build; its "what's new" card shows on first launch of that build.
+  buildId   String?
+  build     Build?   @relation(fields: [buildId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([gameId, createdAt])
+}
+
+// Players confirming (or not) that a build works on a device. Resets per build.
+model DeviceVote {
+  buildId   String
+  build     Build    @relation(fields: [buildId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // enum: phone | controller | keyboard | tv | lowend
+  device    String
+  works     Boolean
+  createdAt DateTime @default(now())
+
+  @@id([buildId, userId, device])
 }

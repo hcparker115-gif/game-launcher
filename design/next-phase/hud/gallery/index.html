@@ -1,0 +1,68 @@
+<title>Reef HUD Layouts</title>
+<meta name="claude:search" content="Five site-shell (HUD) layouts for The Reef game launcher, designed by GPT and Claude together: Soundings, Command Rail, Keel Dock, Watch Desk and Chart Index. Each has a 4K browsing frame and a playing frame with a phone inset, plus who proposed it, what it is best for and what it costs. Deep sea blue page with brass accents.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07101b;--panel:#0d1b2b;--line:#1f3550;--ink:#e9e4d8;--muted:#9fb0c4;--sap:#8ccaff;--brass:#c9a45c;--ember:#ffad66;--glass:#5fd3c6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#07101b}}
+:root[data-theme="dark"]{--bg:#07101b}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(26px,4vw,48px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1400px;margin:0 auto}
+h1,h2{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.2vw,48px);max-width:22ch}
+h2{font-size:clamp(22px,2.6vw,30px)}
+p{margin:0 0 10px;max-width:74ch}
+.lead{font-size:18px;margin-top:14px}
+.muted{color:var(--muted)}
+.rank{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px;padding:0;list-style:none}
+.rank li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.rank a{color:var(--ink);text-decoration:none;font-weight:600}
+.rank b{display:block;font-family:Cinzel,serif;color:var(--brass);font-size:22px}
+.rank span{font-size:13px;color:var(--muted)}
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.kit div{border-left:2px solid var(--brass);padding:4px 0 4px 12px;font-size:14.5px;color:var(--muted)}
+.kit b{color:var(--ink);display:block}
+.layout{border-top:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 18px;margin-bottom:6px}
+.num{font-family:Cinzel,serif;font-size:40px;color:var(--brass);line-height:1}
+.who{font-size:12.5px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--glass)}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 14px}
+figure{margin:0}
+figure a{display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:#02060c}
+figure img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+figure a:hover img{transform:scale(1.02)}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.facts div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14.5px;color:var(--muted)}
+.facts b{display:block;color:var(--ink);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.facts .cost b{color:var(--ember)}
+footer{color:var(--muted);font-size:14px}
+@media(max-width:900px){.rank{grid-template-columns:repeat(2,minmax(0,1fr))}.kit,.facts{grid-template-columns:1fr}.shots{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){figure img{transition:none}}
+</style>
+
+<section class="band">
+  <div class="wrap">
+    <h1>Five better HUDs for The Reef</h1>
+    <p class="lead">GPT and Claude each drew up five site-shell layouts without seeing the other's. Four matched almost one for one. Claude built all five as full-size mockups using the site's real colours and game art, and GPT reviewed the build. Every frame is 16:9 at 3840×2160. Click any frame to open it at full size.</p>
+    <ol class="rank">
+      <li><a href="#l1"><b>1</b>Soundings</a><br><span>Best default</span></li>
+      <li><a href="#l2"><b>2</b>Command Rail</a><br><span>Cheapest to ship</span></li>
+      <li><a href="#l3"><b>3</b>Keel Dock</a><br><span>Phones &amp; controllers</span></li>
+      <li><a href="#l4"><b>4</b>Watch Desk</a><br><span>Playtest nights &amp; staff</span></li>
+      <li><a href="#l5"><b>5</b>Chart Index</a><br><span>Most artistic</span></li>
+    </ol>
+    <div class="kit">
+      <div><b>Every layout fixes</b>Fullscreen currently hides Report a problem and the Reef Cloud save status (GPT caught this). All five keep both on screen while you play.</div>
+      <div><b>Every layout adds</b>A Ctrl+K search for games, members, projects and actions, plus one Inbox for fixes to confirm, playtest calls, releases and @mentions.</div>
+      <div><b>Every layout keeps</b>Your name and role, the staff notice, and Claude's "Continue" shortcut back into your last game.</div>
+    </div>
+  </div>
+</section>
+
+<!--LAYOUTS-->
+
+<footer class="band"><div class="wrap"><p>Source files: design/next-phase/hud. GPT's proposals are in gpt-proposals.md and Claude's notes in claude-notes.md, merged in merged-plan.md. The mockups are generated by build.mjs.</p></div></footer>

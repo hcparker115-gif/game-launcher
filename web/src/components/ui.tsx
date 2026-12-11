@@ -134,7 +134,18 @@ type CardGame = {
   featuredAt?: Date | null; owner?: { name: string | null } | null; project?: { name: string } | null;
 };
 
-export function GameCard({ game, scan }: { game: CardGame; scan?: string | null }) {
+export function GameCard({ game, scan, score, playable, note, phone }: {
+  game: CardGame;
+  scan?: string | null;
+  /** Review summary, e.g. { label: "Very positive", tone: "good", pct: 92, count: 14 }. */
+  score?: { label: string; tone: "good" | "mixed" | "bad" | "none"; pct: number; count: number } | null;
+  /** The release runs in the browser. */
+  playable?: boolean;
+  /** A small line under the tagline (e.g. "3.2 h played"). */
+  note?: string;
+  /** The release is marked Phone ready. */
+  phone?: boolean;
+}) {
   const team = game.project?.name ?? game.owner?.name ?? "";
   const chips = [...parseJsonList(game.tags).slice(0, 1), ...parseJsonList(game.aiTools).slice(0, 2)];
   return (
@@ -142,7 +153,7 @@ export function GameCard({ game, scan }: { game: CardGame; scan?: string | null 
       <div className="relative aspect-[16/9] overflow-hidden bg-surface-2">
         <CoverArt game={game} />
         <div className="scrim-bottom absolute inset-x-0 bottom-0 h-1/2" />
-        <div className="absolute bottom-3 left-3 flex gap-2"><ScanBadge status={scan} />{game.featuredAt ? <span className="pill badge-info"><Icon name="star" size={12} /> Featured</span> : null}</div>
+        <div className="absolute bottom-3 left-3 flex gap-2"><ScanBadge status={scan} />{game.featuredAt ? <span className="pill badge-info"><Icon name="star" size={12} /> Featured</span> : null}{playable ? <span className="pill badge-info"><Icon name="play" size={12} /> Plays in browser</span> : null}{phone ? <span className="pill badge-clean"><Icon name="phone" size={12} /> Phone ready</span> : null}</div>
       </div>
       <div className="p-4">
         <p className="mono truncate text-xs text-muted">{team}</p>
@@ -151,6 +162,13 @@ export function GameCard({ game, scan }: { game: CardGame; scan?: string | null 
           <Icon name="arrow" className="shrink-0 text-muted transition-[color,transform] duration-200 group-hover:translate-x-0.5 group-hover:text-accent" />
         </div>
         {game.tagline ? <p className="mt-1 line-clamp-2 text-sm text-muted">{game.tagline}</p> : null}
+        {score?.count ? (
+          <p className="mt-2 text-xs">
+            <strong className={score.tone === "good" ? "text-success" : score.tone === "mixed" ? "text-warning" : "text-danger"}>{score.label}</strong>
+            <span className="mono text-muted"> · {score.count} review{score.count === 1 ? "" : "s"}</span>
+          </p>
+        ) : null}
+        {note ? <p className="mono mt-1 text-xs text-muted">{note}</p> : null}
         <div className="mt-3 flex flex-wrap gap-2">
           {chips.map((c) => <span key={c} className="tag capitalize">{c}</span>)}
         </div>

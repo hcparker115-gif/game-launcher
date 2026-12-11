@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 112 112" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id="glass" x2=".48" y2="1"><stop offset="0" stop-color="#f0fcff"/><stop offset="0.34" stop-color="#96eaff"/><stop offset="0.72" stop-color="#4389ea"/><stop offset="1" stop-color="#254190"/></linearGradient><linearGradient id="basalt" x2=".48" y2="1"><stop offset="0" stop-color="#8b9ea9"/><stop offset="0.34" stop-color="#516574"/><stop offset="0.72" stop-color="#344957"/><stop offset="1" stop-color="#202c39"/></linearGradient><linearGradient id="kelp" x2=".48" y2="1"><stop offset="0" stop-color="#b9e4c3"/><stop offset="0.34" stop-color="#66b3a6"/><stop offset="0.72" stop-color="#428885"/><stop offset="1" stop-color="#275f66"/></linearGradient></defs>
+<ellipse cx="56" cy="59" rx="23" ry="17" fill="url(#basalt)" stroke="#102130" stroke-width="2.1"/>
+<path d="M36 57Q39 48 50 46" fill="none" stroke="#819aa4" stroke-width="1.7" />
+<g transform="rotate(0 56 57)">
+<path d="M50 58Q47 31 58 9Q62 29 63 57Q56 65 50 58Z" fill="url(#glass)" stroke="#102130" stroke-width="1.65" />
+<path d="M52.6 51L58 14" fill="none" stroke="#d9f5ff" stroke-width="1.4" />
+</g>
+<g transform="rotate(-35 56 57)">
+<path d="M50 58Q47 34 58 15Q62 32 63 57Q56 65 50 58Z" fill="url(#glass)" stroke="#102130" stroke-width="1.65" />
+<path d="M52.6 51L58 20" fill="none" stroke="#d9f5ff" stroke-width="1.4" />
+</g>
+<g transform="rotate(-78 56 57)">
+<path d="M50 58Q47 32 58 11Q62 30 63 57Q56 65 50 58Z" fill="url(#glass)" stroke="#102130" stroke-width="1.65" />
+<path d="M52.6 51L58 16" fill="none" stroke="#d9f5ff" stroke-width="1.4" />
+</g>
+<g transform="rotate(-133 56 57)">
+<path d="M50 58Q47 38 58 23Q62 36 63 57Q56 65 50 58Z" fill="url(#glass)" stroke="#102130" stroke-width="1.65" />
+<path d="M52.6 51L58 28" fill="none" stroke="#d9f5ff" stroke-width="1.4" />
+</g>
+<g transform="rotate(178 56 57)">
+<path d="M51 58Q48 35.5 58 18Q62 33.5 62 57Q56 65 51 58Z" fill="url(#glass)" stroke="#102130" stroke-width="1.65" />
+<path d="M53 51L58 23" fill="none" stroke="#d9f5ff" stroke-width="1.4" />
+</g>
+<g transform="rotate(132 56 57)">
+<path d="M50 58Q47 34.5 58 16Q62 32.5 63 57Q56 65 50 58Z" fill="url(#glass)" stroke="#102130" stroke-width="1.65" />
+<path d="M52.6 51L58 21" fill="none" stroke="#d9f5ff" stroke-width="1.4" />
+</g>
+<g transform="rotate(86 56 57)">
+<path d="M50 58Q47 32.5 58 12Q62 30.5 63 57Q56 65 50 58Z" fill="url(#glass)" stroke="#102130" stroke-width="1.65" />
+<path d="M52.6 51L58 17" fill="none" stroke="#d9f5ff" stroke-width="1.4" />
+</g>
+<g transform="rotate(43 56 57)">
+<path d="M50 58Q47 36 58 19Q62 34 63 57Q56 65 50 58Z" fill="url(#glass)" stroke="#102130" stroke-width="1.65" />
+<path d="M52.6 51L58 24" fill="none" stroke="#d9f5ff" stroke-width="1.4" />
+</g>
+<ellipse cx="56" cy="57" rx="10" ry="8" fill="url(#kelp)" stroke="#102130" stroke-width="1.6"/>
+<circle cx="54" cy="54" r="3" fill="#d6f8f3" stroke="none" stroke-width="1"/>
+</svg>

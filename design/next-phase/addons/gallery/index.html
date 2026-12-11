@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reef add-ons from other launchers</title>
+<meta name="claude:search" content="A ranked catalogue of 21 add-ons for The Reef game launcher, borrowed from Steam, Xbox, GOG, Epic, itch.io, Game Jolt, Newgrounds, Kongregate, Roblox, Discord and Playnite. Each add-on has a 4K mockup in the Reef's dark sea-blue interface, what it is good for, effort and a build-first, next or later call, followed by launcher features passed over and why.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a decision catalogue for the Reef's owner: plain, confident, each item argued in two lines
+   IDEA   a chart-room plate drawer: each add-on is a numbered plate (the 4K mockup) with its sounding notes beside it
+   PICTURE the mockups themselves, large, opening to full 4K
+   COLOUR the Reef's own night sea: ink #090e17, panel #101925, light-blue accent #8ccaff, brass #c9a45c, ember #ffad66
+   TYPE   Cinzel for titles (the Reef's lettering), Inter for text
+   LAYOUT verdict + top picks first; then tiers (Build first / Next / Later / Your call); then what we passed over */
+:root{color-scheme:dark;--bg:#090e17;--p1:#101925;--p2:#182434;--line:#33475e;--ink:#eef4ff;--mut:#b5c3d4;--acc:#8ccaff;--brass:#c9a45c;--ember:#ffad66;--ok:#96e7c8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at 80% -10%,#172435 0,transparent 50%),var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,50px);max-width:20ch}
+h2{font-size:clamp(24px,2.6vw,32px)}
+h3{font-size:21px}
+p{margin:0 0 10px;max-width:70ch}
+.mut{color:var(--mut)}
+.lead{font-size:18px;margin-top:16px;max-width:62ch}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px;align-items:center}
+.hero img{width:100%;aspect-ratio:16/9;border-radius:8px;border:1px solid var(--line);box-shadow:0 30px 80px #0009;cursor:zoom-in}
+.picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.pick{background:var(--p1);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.pick b{display:block;font-size:15px}
+.pick span{font-size:14px;color:var(--mut)}
+nav.scroll{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--line);background:#0b121dee}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+nav a:hover,nav a:focus-visible{border-color:var(--acc);outline:none}
+.tier{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.tier p{margin:0}
+.items{display:grid;gap:26px}
+.item{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start;background:var(--p1);border:1px solid var(--line);border-radius:10px;padding:18px}
+.item:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.item:nth-child(even) .shot{order:2}
+.shot{display:block;padding:0;border:0;background:none;cursor:zoom-in;border-radius:6px;overflow:hidden}
+.shot img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:6px}
+.shot:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.num{font-family:Cinzel,serif;font-size:15px;color:var(--brass)}
+.from{font-size:14px;color:var(--mut);margin:6px 0 12px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.tag.s{color:var(--ok);border-color:#2c5a4e}.tag.m{color:var(--acc);border-color:#2d4f86}.tag.l{color:var(--ember);border-color:#7a4320}
+.tag.who{color:var(--brass);border-color:#5b4a26}
+dl{margin:0}dt{font-weight:600;font-size:14px;color:var(--brass);margin-top:10px}dd{margin:2px 0 0;font-size:15px}
+.split{border-left:3px solid var(--ember);padding:8px 12px;background:#1d130c;border-radius:4px;margin-top:12px;font-size:14.5px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--brass);font-weight:600}
+td:first-child{font-weight:600;width:30%}
+.box{position:fixed;inset:0;z-index:20;background:#03060bf2;display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+.box.on{display:flex}
+.box img{max-width:100%;max-height:calc(100vh - 110px);border-radius:6px;border:1px solid var(--line)}
+.box .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.box button{min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:var(--p2);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.box button:focus-visible{outline:3px solid var(--acc)}
+.box .cap{font-weight:600}
+footer{color:var(--mut);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.shot img{transition:transform .25s}.shot:hover img{transform:scale(1.015)}}
+@media(max-width:900px){.hero,.item,.item:nth-child(even){grid-template-columns:1fr}.item:nth-child(even) .shot{order:0}.picks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.picks{grid-template-columns:1fr}td:first-child{width:auto}table,thead,tbody,tr,td,th{display:block}thead{display:none}td{border:0;padding:4px 0}tr{padding:10px 0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>21 add-ons worth borrowing from other launchers</h1>
+      <p class="lead">GPT and I each surveyed Steam, Xbox, GOG, Epic, Battle.net, EA, Ubisoft, itch.io, Game Jolt, Newgrounds, Kongregate, Roblox, Discord, Playnite, Heroic and Lutris separately, then merged our lists. Every add-on below has a 4K mockup in the new Soundings layout. Click any image for full size.</p>
+      <p class="mut">Already on the Reef, so not repeated here: achievements, leaderboards, reviews, follows, cloud saves, playtime, playtest calls, report → fix → retest, credits, preflight, rollback, search and the inbox.</p>
+    </div>
+    <button class="shot" data-i="17-first-move" aria-label="Open the First Move mockup full size"><img src="img/17-first-move-sm.webp" alt="Lantern Dive game page with a First Move card listing three controls, a one-dive time estimate and start-muted toggles"></button>
+  </div>
+  <div class="wrap picks" id="picks"></div>
+</header>
+<nav class="scroll" aria-label="Sections"><a href="#first">Build first</a><a href="#next">Build next</a><a href="#later">Later</a><a href="#call">Your call</a><a href="#passed">Passed over</a></nav>
+<main id="tiers"></main>
+<section class="band" id="passed"><div class="wrap">
+  <h2>Launcher features we passed over</h2>
+  <p class="mut" style="margin:10px 0 18px">Good ideas for a big store; traps for one private Pod.</p>
+  <table><thead><tr><th>Feature</th><th>Where from</th><th>Why not for the Reef</th></tr></thead><tbody id="pass"></tbody></table>
+</div></section>
+<footer class="band"><div class="wrap"><p>Mockups use the Reef's real art and Originals. Member names, numbers and dates in them are samples. Sources and GPT's full write-up: design/next-phase/addons/gpt-survey.md. Built by Claude from both surveys, December 10, 2026.</p></div></footer>
+<div class="box" id="box" role="dialog" aria-modal="true" aria-label="Full-size mockup"><img id="bimg" alt=""><div class="bar"><button id="prev">← Previous</button><span class="cap" id="bcap"></span><button id="next">Next →</button><button id="close">Close</button></div></div>
+<script>
+{
+const T={first:["Build first","Small, cheap, and useful the day they ship."],next:["Build next","Bigger features that need one or two of the first group."],later:["Later","Worth it once there are more games and players."],call:["Your call","GPT and I disagreed on these. Pick a side."]};
+const A=[
+["first","17-first-move","First Move, round time & launch options","Kongregate “How to Play” · Playnite HowLongToBeat · EA app / Heroic per-game settings","s","GPT",
+ "A friend clicks a Discord link and lands on a game they've never seen. Three maker-written controls, “one dive takes 3–5 min” and Start muted / Reduced motion toggles answer the first questions before they press Play.",
+ "One release-form section plus a card next to Play. Mute and motion only show when the build says it supports them."],
+["first","18-gameplay-stills","Gameplay stills","itch.io screenshot column · Game Jolt media posts","s","GPT",
+ "Our covers are painted, not gameplay. Two or three captioned real frames show the actual board, text size and controls, so nobody is surprised when the game opens.",
+ "Uploaded on the release form, checked by staff with the build, flagged as stale when a new version ships. Later the preflight's own screenshots can feed it."],
+["first","01-session-notes","Session notes","Steam overlay notes (2026 redesign)","s","Both",
+ "Private notes beside the game: run plans, puzzle clues, tester to-dos. A note that mentions a bug offers “Turn into a report”, which feeds the report → fix loop we already have.",
+ "Opens over the game with N. Saved per game and per account. Only a game using the Reef SDK can pause while you type."],
+["first","04-devlogs","Devlogs & “what's new”","itch.io devlogs · Steam events & announcements","s","Claude",
+ "Teams already write changelogs; this turns them into a News tab, an Inbox post for followers and a one-time “What's new in 1.1.1” card on first launch after an update.",
+ "Builds on Follow & updates and Release history, which already exist. Writing one starts from the build's changelog."],
+["first","19-view-as","View as member","Newgrounds submission preview","m","GPT",
+ "Owners see their own game the way a Pod member, a tester or a signed-out visitor would. Catches the classic mix-up: you see the new build, your friend sees the old one.",
+ "A read-only render through the same access rules as the real page. No plays recorded, no keys or tokens in it."],
+["first","08-works-on","Works-on badges","Steam Deck Verified · “Great on Steam Machine” (2026)","m","Claude",
+ "Phone ready, Controller playable, Keyboard, Couch/TV and Low-end PC badges per version, plus “Browse by device”. Half the Pod plays from phones.",
+ "Preflight checks screen sizes and input first, then playtesters vote. Staff can override. Badges reset each version."],
+["first","09-accessibility","Accessibility tags & filters","Steam accessibility filters (2026) · Xbox accessibility tags","m","Both",
+ "“No fast flashing”, “Colour-blind friendly”, “Remappable keys”, “One hand”, “No time pressure”: filters on Discover and a panel on each game.",
+ "Teams declare them on the release form; unknown stays unknown. The preflight can warn about flashing and low-contrast text."],
+["next","07-shelves","Shelves & shortlist","Steam collections · GOG Galaxy views · Playnite filters · Epic favourites","s","Both",
+ "A “want to try” shortlist, hand-made shelves and auto shelves such as “Plays on phone” or “under 10 minutes”. Shelves can be shared with a friend.",
+ "GPT says one shortlist is enough for a small catalogue. Start with the shortlist; add custom shelves when the library grows."],
+["next","12-guides","Guides & hint cards","Steam Guides · Xbox game hubs · Ubisoft Smart Intel","m","Both",
+ "Player guides that stay attached to a game and version instead of getting lost in Discord. Maker-written hint cards fold spoilers: nudge first, solution after.",
+ "Guides written for an older version get a “written for 1.0” tag until the author re-checks. The team can pin one as official."],
+["next","20-same-run","Same Run","Roblox launch-data deep links · daily seeds","m","GPT",
+ "“Beat 2,048 on this board, I dare you.” A link that starts a friend on the exact same seeded board, hours later, with both scores at the end.",
+ "Our three Originals already use seeds. The link carries seed and rules version, never a key. Expires when its build is withdrawn."],
+["next","15-bounties","Open crew roles & bounties","Newgrounds Collabinator · Discord / Game Jolt quests","m","Both",
+ "Teams post one concrete ask: “find the wave 9 softlock”, “three coral tower sounds, ~30 min”. Members take it, get a scoped key, and earn credit on the build.",
+ "No points or money, only credit and badges. The owner still hands out keys and closes the opening."],
+["next","05-jams","Pod Jams","itch.io & Game Jolt jams","m","Both",
+ "A theme, a deadline and a gallery of entries. A jam team is a normal project with a deadline, and entries go through the normal scan and review.",
+ "Changed after GPT's review: no ranked voting. A play-through night, hearts and notes, and a badge for everyone who ships."],
+["next","21-starters","Starter projects","Roblox Studio templates","m","GPT",
+ "Three maintained starters: puzzle board, endless runner and tower defense. Saves, achievements and the report button work on day one. Hand the folder to your AI and replace the scene.",
+ "Each needs a named maintainer. Builds from a starter still get the full scan."],
+["next","13-creator-dashboard","Creator dashboard","Steamworks stats · Roblox creator analytics","m","Claude",
+ "Players, sessions, median session and return rate. Shows where players quit (“big drop between 100 m and 300 m”) and crashes per version, next to the reports.",
+ "Built from play sessions we already record. Counts only, no names."],
+["next","16-profile-showcase","Profile showcase & badges","Steam profile showcases · Xbox profile","m","Claude",
+ "Up to three showcase boxes (made by me, favourite game, credits) and badges earned only from real Reef things: jams, accepted bounties, releases, guides.",
+ "Wait until jams or bounties exist; otherwise the badges have nothing behind them."],
+["later","14-showcase","Reef Showcase","Steam Next Fest · itch.io festival","m","Claude",
+ "A seasonal week of new games, demos and big updates, with a “passport” for playing them all and a Pod's-pick vote.",
+ "Needs enough new games to fill a week. Revisit after a couple of jams."],
+["later","06-remix-workshop","Remix & Workshop","Steam Workshop (2026 redesign) · Roblox · Game Jolt","l","Both",
+ "Level packs and mods for games that opt in, plus “Remix this game” with a visible remix tree and credit to the original on every build.",
+ "Every game needs its own level loader and schema, and mods are scanned like builds. Start with one game whose team wants it."],
+["later","02-moments","Moments: clips & screenshots","Steam game recording & timeline · Xbox clips","l","Both",
+ "A capture button and a session timeline with markers: achievement, new record, report filed. Clips can go to the game page.",
+ "Hard limit: the page can't see inside the sandboxed game frame. The game has to send frames through the Reef SDK, or the player picks a tab to record. No always-on replay buffer."],
+["later","10-couch-mode","Couch mode","Steam Big Picture “Big Art Mode” · Xbox full screen","m","Both",
+ "A TV view with big art, a clear focus ring and controller hints (A Play, Y Search) for playing from the sofa.",
+ "Low priority because the Reef already leads with art. In-game controller support is still up to each game."],
+["call","03-calendar","Reef Calendar + Notify me","Steam personal calendar (2026) · wishlists","m","Claude",
+ "One calendar of playtests, releases, jams and showcase weeks, with “Notify me” on coming-soon games and a private iCal link.",
+ "GPT: a trap. Few teams ship irregularly, so most weeks are empty. Me: “Notify me” is worth it now; the calendar view can wait until jams and showcases exist."],
+["call","11-presence","Pod presence","Battle.net & Xbox friends · Discord rich presence","l","Claude",
+ "Who's on and what they're playing, with Join or Spectate, plus a “Playing Lantern Dive on The Reef” Discord status.",
+ "GPT: a trap, because Discord already owns friends and visibility and a second roster looks empty. Me: agreed on the roster; the Discord status alone is a cheap win, off by default."]
+];
+const P=[["Cross-store library","GOG Galaxy · Xbox app · Playnite","Fills the Reef with games The Pod can't host, scan or give access to."],
+["Wine/Proton runners & install scripts","Lutris · Heroic","The Reef is browser games; members' PCs aren't ours to maintain."],
+["Extension / plugin directory","Playnite","Third-party code inside a signed-in shell needs a whole permission and review system. Starter projects help creators more cheaply."],
+["Reward currencies & watch-to-earn quests","Discord Quests · Ubisoft Units · Steam Points","Pays people to leave tabs open, and somebody has to fund the rewards. Credit and badges are enough for a club."],
+["Always-on replay buffer","Steam recording · Xbox Game Bar","A browser can't record silently, and storing everyone's video costs space and privacy."],
+["Ranked jam voting","itch.io jams","Friends grading friends in a pool this small. Hearts and notes instead."],
+["Discovery queue","Steam","With a handful of games it just shows the whole catalogue again, the same reason the underplayed shelf failed."],
+["Per-game discussion boards","Steam Discussions · itch.io community","Discord is where the Pod already talks. Guides and devlog comments cover what needs to stay with the game."],
+["Trading cards, points shop & profile cosmetics for sale","Steam","A market economy for a private group, with nothing to trade."],
+["Remote Play Together","Steam","Streaming local multiplayer needs a native client and real servers, both rejected earlier."]];
+const tags=(e,w)=>`<div class="tags"><span class="tag ${e}">Effort ${e.toUpperCase()}</span><span class="tag who">Suggested by ${w}</span></div>`;
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+let n=0;const order=[];
+document.getElementById("tiers").innerHTML=Object.entries(T).map(([k,[t,d]])=>`<section class="band" id="${k}"><div class="wrap"><div class="tier"><h2>${t}</h2><p class="mut">${d}</p></div><div class="items">${A.filter(a=>a[0]===k).map(([,img,name,from,e,who,good,how])=>{n++;order.push([img,n+". "+name]);return`<article class="item"><button class="shot" data-i="${img}" aria-label="Open the ${esc(name)} mockup full size"><img loading="lazy" src="img/${img}-sm.webp" alt="Mockup of ${esc(name)} on The Reef"></button><div><span class="num">No. ${n}</span><h3>${esc(name)}</h3><p class="from">From ${esc(from)}</p><dl><dt>Good for</dt><dd>${esc(good)}</dd><dt>How it would work</dt><dd>${esc(how)}</dd></dl>${tags(e,who)}${k==="call"?`<p class="split">Split decision. Tell me which side you're on.</p>`:""}</div></article>`}).join("")}</div></div></section>`).join("");
+document.getElementById("picks").innerHTML=A.filter(a=>a[0]==="first").slice(0,4).map(a=>`<div class="pick"><b>${esc(a[2])}</b><span>Effort ${a[4].toUpperCase()} · ${esc(a[3].split(" · ")[0])}</span></div>`).join("");
+document.getElementById("pass").innerHTML=P.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+const box=document.getElementById("box"),bimg=document.getElementById("bimg"),bcap=document.getElementById("bcap");let cur=0,last=null;
+const show=k=>{cur=(k+order.length)%order.length;bimg.src=`img/${order[cur][0]}.webp`;bimg.alt=`${order[cur][1]} mockup, full 4K`;bcap.textContent=order[cur][1];};
+const open=img=>{last=document.activeElement;const k=order.findIndex(o=>o[0]===img);show(k<0?0:k);box.classList.add("on");document.getElementById("close").focus();};
+const close=()=>{box.classList.remove("on");last&&last.focus();};
+document.addEventListener("click",e=>{const b=e.target.closest(".shot");if(b)open(b.dataset.i);});
+document.getElementById("prev").onclick=()=>show(cur-1);document.getElementById("next").onclick=()=>show(cur+1);document.getElementById("close").onclick=close;
+box.addEventListener("click",e=>{if(e.target===box)close();});
+document.addEventListener("keydown",e=>{if(!box.classList.contains("on"))return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1);});
+}
+</script>
+</body>
+</html>

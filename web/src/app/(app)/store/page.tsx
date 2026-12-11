@@ -4,6 +4,9 @@ import { ArtBanner, EmptyState, GameCard } from "@/components/ui";
 import { parseJsonList } from "@/lib/domain";
 import { facets, visibleGames } from "@/lib/queries";
 import { requireUser } from "@/lib/session";
+import { cardExtras, fmtPlaytime, playtimeByGame } from "@/lib/play-data";
+import { ACCESS_TAGS, DEVICES, parseAccess, parseDevices } from "@/lib/addons";
+import { db } from "@/lib/db";
 
 export const metadata = { title: "Discover" };
 
@@ -13,18 +16,31 @@ export default async function StorePage({ searchParams }: PageProps<"/store">) {
   const q = String(sp.q ?? "").trim().toLowerCase();
   const tag = String(sp.tag ?? "");
   const tool = String(sp.tool ?? "");
+  const dev = DEVICES.some((d) => d.id === sp.dev) ? String(sp.dev) : "";
+  const acc = ([] as unknown[]).concat(sp.acc ?? []).map(String).filter((a) => ACCESS_TAGS.some((t) => t.id === a));
 
   const all = await visibleGames(user.id);
   const { tags, tools } = facets(all);
   const featured = all.find((g) => g.featuredAt) ?? null;
-  const filtering = !!(q || tag || tool);
+  const filtering = !!(q || tag || tool || dev || acc.length);
+  // Works-on and accessibility come from each game's current release.
+  const rel = await db.build.findMany({ where: { id: { in: all.map((g) => g.releasedBuildId).filter(Boolean) as string[] } }, select: { gameId: true, devices: true, access: true } });
+  const info = new Map(rel.map((b) => [b.gameId, { devices: parseDevices(b.devices), access: parseAccess(b.access) }]));
   const games = all.filter((g) => {
     if (q && !`${g.title} ${g.tagline} ${g.project?.name ?? ""} ${g.owner.name ?? ""}`.toLowerCase().includes(q)) return false;
     if (tag && !parseJsonList(g.tags).includes(tag)) return false;
     if (tool && !parseJsonList(g.aiTools).includes(tool)) return false;
+    const gi = info.get(g.id);
+    if (dev && !(gi?.devices[dev as keyof typeof gi.devices] === "ready" || gi?.devices[dev as keyof typeof gi.devices] === "playable")) return false;
+    if (acc.some((a) => !gi?.access.includes(a as never))) return false;
     return true;
   });
   const firstName = user.name?.split(/\s+/)[0] ?? "diver";
+  const [{ scores, playable }, week] = await Promise.all([cardExtras(all), playtimeByGame(7)]);
+  // "Popular in The Pod": most minutes played in the browser this week.
+  // Needs two different players, so one member can't put a game here alone.
+  const wk = (id: string) => week.get(id) ?? { seconds: 0, players: 0 };
+  const popular = all.filter((g) => wk(g.id).players >= 2 && wk(g.id).seconds >= 300).sort((a, b) => wk(b.id).seconds - wk(a.id).seconds).slice(0, 3);
 
   return (
     <>
@@ -52,6 +68,16 @@ export default async function StorePage({ searchParams }: PageProps<"/store">) {
         )}
       </ArtBanner>
 
+      {popular.length && !filtering ? (
+        <section aria-labelledby="popular-title" className="mt-12">
+          <p className="kicker mb-2">Played most this week</p>
+          <h2 id="popular-title" className="display mb-5 text-3xl">Popular in The Pod</h2>
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            {popular.map((g) => <GameCard key={g.id} game={g} scan={g.builds[0]?.scanStatus} score={scores.get(g.id)} playable={playable.has(g.id)} note={`${fmtPlaytime(wk(g.id).seconds)} played by ${wk(g.id).players} members this week`} />)}
+          </div>
+        </section>
+      ) : null}
+
       <section aria-labelledby="browse-title" className="mt-12 scroll-mt-6" id="browse">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -60,7 +86,7 @@ export default async function StorePage({ searchParams }: PageProps<"/store">) {
           </div>
           <p className="mono text-xs text-muted" aria-live="polite">{games.length} game{games.length === 1 ? "" : "s"}</p>
         </div>
-        <form className="mb-7 grid gap-3 sm:grid-cols-[1fr_auto_auto_auto] sm:items-end" action="/store#browse">
+        <form className="mb-7 grid gap-3 sm:grid-cols-[1fr_auto_auto_auto_auto] sm:items-end" action="/store#browse">
           <div className="field">
             <label htmlFor="q">Search games</label>
             <div className="relative">
@@ -82,12 +108,26 @@ export default async function StorePage({ searchParams }: PageProps<"/store">) {
               {tools.map((t) => <option key={t} value={t}>{t}</option>)}
             </select>
           </div>
+          <div className="field">
+            <label htmlFor="dev">Plays on</label>
+            <select id="dev" name="dev" defaultValue={dev} className="input">
+              <option value="">Any device</option>
+              {DEVICES.map((d) => <option key={d.id} value={d.id}>{d.label}</option>)}
+            </select>
+          </div>
           <button className="btn">Apply</button>
+          <details className="sm:col-span-full" open={acc.length > 0}>
+            <summary className="link cursor-pointer text-sm font-semibold">Accessibility{acc.length ? ` · ${acc.length} selected` : ""}</summary>
+            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              {ACCESS_TAGS.map((t) => <label key={t.id} className="flex items-center gap-2" title={t.hint}><input type="checkbox" name="acc" value={t.id} defaultChecked={acc.includes(t.id)} /> {t.label}</label>)}
+            </div>
+            <p className="mt-2 text-xs text-muted">Teams declare these per release. Games that haven&apos;t been checked won&apos;t match.</p>
+          </details>
         </form>
 
         {games.length ? (
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {games.map((g) => <GameCard key={g.id} game={g} scan={g.builds[0]?.scanStatus} />)}
+            {games.map((g) => <GameCard key={g.id} game={g} scan={g.builds[0]?.scanStatus} score={scores.get(g.id)} playable={playable.has(g.id)} phone={info.get(g.id)?.devices.phone === "ready"} />)}
           </div>
         ) : filtering ? (
           <EmptyState title="Nothing surfaced" art="empty-search">

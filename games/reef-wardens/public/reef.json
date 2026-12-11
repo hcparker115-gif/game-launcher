@@ -1,0 +1,46 @@
+{
+  "achievements": [
+    {
+      "id": "full-bloom",
+      "name": "Full Bloom",
+      "description": "Grow a coral to stage 3.",
+      "hidden": false
+    },
+    {
+      "id": "fusion",
+      "name": "Living Fusion",
+      "description": "Fuse two grown corals.",
+      "hidden": false
+    },
+    {
+      "id": "maw-slayer",
+      "name": "Maw Slayer",
+      "description": "Defeat a Dredge Maw.",
+      "hidden": false
+    },
+    {
+      "id": "reef-holds",
+      "name": "The Reef Holds",
+      "description": "Clear any map.",
+      "hidden": false
+    },
+    {
+      "id": "untouched",
+      "name": "Untouched Heart",
+      "description": "Clear a map with three stars.",
+      "hidden": false
+    },
+    {
+      "id": "citadel",
+      "name": "Citadel Warden",
+      "description": "Clear the Drowned Citadel.",
+      "hidden": true
+    },
+    {
+      "id": "endless-20",
+      "name": "Endless Tide",
+      "description": "Hold through wave 20 in endless.",
+      "hidden": false
+    }
+  ]
+}

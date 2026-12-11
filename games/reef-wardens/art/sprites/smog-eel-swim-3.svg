@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="80" viewBox="0 0 128 80" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id="oil" x2=".48" y2="1"><stop offset="0" stop-color="#94ccdb"/><stop offset="0.34" stop-color="#548eae"/><stop offset="0.72" stop-color="#5d608d"/><stop offset="1" stop-color="#2f3857"/></linearGradient></defs>
+<path d="M91 39C74 42 65 60 45 55S21 42 6 50Q13 33 28 43C42 45 47 58 63 41S84 24 94 28Z" fill="url(#oil)" stroke="#102130" stroke-width="2.3" />
+<path d="M14 45Q20 39 31 49T55 50Q66 46 73 38" fill="none" stroke="#9bb4bb" stroke-width="2.1" />
+<path d="M72 34Q76 22 89 23L96 17L98 24Q111 24 122 34L118 39L124 43L110 48Q99 50 88 44L82 50L80 43Q72 41 72 34Z" fill="url(#oil)" stroke="#102130" stroke-width="2.4" />
+<path d="M81 30Q93 22 107 29" fill="none" stroke="#c8d4da" stroke-width="2.1" />
+<path d="M94 30L111 32L103 36Z" fill="#ffd498" stroke="#102130" stroke-width="1.2" />
+<path d="M113 41L120 39" fill="none" stroke="#655270" stroke-width="1.7" />
+<path d="M64 35q-9 0 -14 -6q-4 -4 -9 -2q6 -7 14 -1q5 5 9 4Z" fill="#8d91ae" stroke="none" stroke-width="0" opacity=".46"/>
+<path d="M52 31q-9 0 -14 -6q-4 -4 -9 -2q6 -7 14 -1q5 5 9 4Z" fill="#8d91ae" stroke="none" stroke-width="0" opacity=".46"/>
+<path d="M40 25q-9 0 -14 -6q-4 -4 -9 -2q6 -7 14 -1q5 5 9 4Z" fill="#8d91ae" stroke="none" stroke-width="0" opacity=".46"/>
+</svg>

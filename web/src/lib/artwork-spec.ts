@@ -1,6 +1,7 @@
 // Custom artwork rules. Pure data, safe to import from client components.
 
-export const ART_KINDS = ["THUMBNAIL", "BANNER", "SIDEBAR", "AVATAR"] as const;
+export const ART_KINDS = ["THUMBNAIL", "BANNER", "SIDEBAR", "AVATAR", "STILL_1", "STILL_2", "STILL_3"] as const;
+export const STILL_KINDS = ["STILL_1", "STILL_2", "STILL_3"] as const;
 export type ArtKind = (typeof ART_KINDS)[number];
 
 export type ArtSpec = {
@@ -37,6 +38,21 @@ export const ART_SPECS: Record<ArtKind, ArtSpec> = {
     hint: "Your round picture next to your name everywhere on the Reef. Until one is approved, your Discord avatar shows.",
     aspect: 1, aspectLabel: "1:1", minW: 256, widths: [128, 256, 512],
   },
+  STILL_1: {
+    label: "Gameplay still 1",
+    hint: "A real frame from the game (not cover art), so players see the board, text and controls. Add a caption after upload.",
+    aspect: 16 / 9, aspectLabel: "16:9", minW: 1280, widths: [640, 1280, 1920],
+  },
+  STILL_2: {
+    label: "Gameplay still 2",
+    hint: "A real frame from the game (not cover art), so players see the board, text and controls. Add a caption after upload.",
+    aspect: 16 / 9, aspectLabel: "16:9", minW: 1280, widths: [640, 1280, 1920],
+  },
+  STILL_3: {
+    label: "Gameplay still 3",
+    hint: "A real frame from the game (not cover art), so players see the board, text and controls. Add a caption after upload.",
+    aspect: 16 / 9, aspectLabel: "16:9", minW: 1280, widths: [640, 1280, 1920],
+  },
 };
 
 /** A crop in the upload's own pixels (after EXIF rotation). */
@@ -53,7 +69,7 @@ export function centeredCrop(kind: ArtKind, imgW: number, imgH: number): CropRec
 export const cropParam = (c: CropRect) => [c.left, c.top, c.width, c.height].map((n) => Math.round(n)).join(",");
 
 /** Which kinds each target can have. Profiles get a picture instead of a card thumbnail. */
-export const KINDS_FOR = { game: ["THUMBNAIL", "BANNER", "SIDEBAR"], profile: ["AVATAR", "BANNER", "SIDEBAR"] } as const satisfies Record<string, readonly ArtKind[]>;
+export const KINDS_FOR = { game: ["THUMBNAIL", "BANNER", "SIDEBAR", "STILL_1", "STILL_2", "STILL_3"], profile: ["AVATAR", "BANNER", "SIDEBAR"] } as const satisfies Record<string, readonly ArtKind[]>;
 
 export const MAX_ART_MB = 15;
 

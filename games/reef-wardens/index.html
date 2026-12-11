@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#05080e" />
+  <title>Reef Wardens · Reef Originals</title>
+  <style>
+    .maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 6px 0 14px; }
+    .map { appearance: none; text-align: left; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; padding: 0; background: rgb(5 8 14 / .6); color: var(--bone); cursor: pointer; font: inherit; }
+    .map:hover:not([disabled]) { border-color: var(--sapphire); }
+    .map:focus-visible { outline: 2px solid var(--glass); outline-offset: 2px; }
+    .map[disabled] { opacity: .5; cursor: default; }
+    .map img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .map div { padding: 8px 10px 10px; }
+    .map b { display: block; }
+    .map small { color: var(--muted); font-size: 12px; display: block; }
+    .map .pips { font-size: 13px; }
+    .card.wide { width: min(720px, 100%); }
+    .wavebtn { position: absolute; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
+    .panel { position: absolute; top: 64px; width: min(300px, calc(100vw - 24px)); background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px; box-shadow: 0 14px 40px rgb(0 0 0 / .5); }
+    .panel.left { left: 12px; } .panel.right { right: 12px; }
+    .panel h3 { margin: 0 0 2px; font-size: 17px; }
+    .panel p { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+    .plant { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .plant .btn { min-height: 64px; padding: 6px; display: grid; justify-items: center; gap: 2px; font-size: 13px; line-height: 1.1; }
+    .plant .btn img { width: 46px; height: 46px; margin: -4px 0; }
+    .plant .btn small { color: var(--brass); }
+    .panel .row .btn { min-height: 42px; padding: 0 12px; font-size: 14px; }
+    .xp { height: 6px; background: rgb(5 8 14 / .7); border-radius: 3px; overflow: hidden; margin: 6px 0 10px; }
+    .xp i { display: block; height: 100%; background: linear-gradient(90deg, var(--glass), var(--sapphire)); }
+    .relics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 10px 0 4px; }
+    .relic { appearance: none; border: 1px solid var(--line); border-radius: 14px; background: rgb(5 8 14 / .6); color: var(--bone); padding: 14px 10px; cursor: pointer; font: inherit; display: grid; justify-items: center; gap: 6px; }
+    .relic:hover, .relic:focus-visible { border-color: var(--brass); outline: none; }
+    .relic img { width: 56px; height: 56px; }
+    .relic small { color: var(--muted); font-size: 13px; }
+    .owned { display: flex; gap: 4px; }
+    .owned img { width: 28px; height: 28px; }
+    .chip.warn { border-color: var(--danger); color: #ffb3ba; }
+    .chip.high { border-color: var(--glass); }
+    @media (max-width: 640px) { .chip { font-size: 13px; padding: 5px 9px; } .panel { top: auto; bottom: 70px; } }
+  </style>
+</head>
+<body>
+  <div id="game">
+    <div class="hud">
+      <div class="topbar" id="topbar" hidden>
+        <div class="row" style="justify-content:flex-start;gap:6px">
+          <span class="chip" id="pearls" title="Pearls">◉ 0</span>
+          <span class="chip" id="lives" title="Heart Coral lives">♥ 20</span>
+          <span class="chip" id="waveChip">Wave 0/15</span>
+          <span class="chip" id="tideChip">Low tide</span>
+          <span class="owned" id="owned"></span>
+        </div>
+        <div class="row" style="gap:6px">
+          <button class="icon-btn" id="speedBtn" aria-label="Game speed">1×</button>
+          <button class="icon-btn" id="pauseBtn" aria-label="Menu">❚❚</button>
+        </div>
+      </div>
+      <button class="btn primary wavebtn" id="callWave" hidden>Call wave 1</button>
+      <div class="panel right" id="panel" hidden></div>
+      <div class="toast" id="toast" hidden></div>
+
+      <section class="screen" id="menu">
+        <div class="card wide">
+          <h1 class="title">Reef Wardens</h1>
+          <p class="sub">Grow living coral along the currents and keep the Heart Coral beating. The tide changes the routes every wave.</p>
+          <div class="maps" id="maps"></div>
+          <div class="row">
+            <button class="btn ghost" id="howBtn">How to play</button>
+            <button class="btn ghost" id="settingsBtn">Settings</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="how" hidden>
+        <div class="card" style="text-align:left">
+          <h2 class="title" style="font-size:30px;text-align:center">How to play</h2>
+          <p><b>Tap a socket</b> beside a current to plant coral. Corals <b>grow on their own</b> as they fight; feed them pearls to grow them sooner.</p>
+          <p><b>Needle</b> shoots fast. <b>Brain</b> pulses everything nearby. <b>Fan</b> slows. <b>Lantern</b> reveals hidden Oil Rays and makes its neighbours hit harder.</p>
+          <p>Two fully grown corals of the same kind side by side can <b>fuse</b> into a rare form.</p>
+          <p><b>The tide</b> flips every wave. At high tide a second channel opens; at low tide a sandbar closes it. Check the tide before you call a wave.</p>
+          <p>Beat a <b>Dredge Maw</b> (waves 5, 10, 15) and choose a relic.</p>
+          <p class="small">Keys: 1–4 plant, Space calls the wave, F changes speed, Esc pauses.</p>
+          <div class="row"><button class="btn primary" id="howDone">Got it</button></div>
+        </div>
+      </section>
+
+      <section class="screen" id="settings" hidden>
+        <div class="card">
+          <h2 class="title" style="font-size:30px">Settings</h2>
+          <label class="toggle">Sound <input type="checkbox" id="optSound" checked /></label>
+          <label class="toggle">Music <input type="checkbox" id="optMusic" checked /></label>
+          <label class="toggle">Reduced motion <input type="checkbox" id="optMotion" /></label>
+          <label class="toggle">Always show coral ranges <input type="checkbox" id="optRanges" /></label>
+          <div class="row" style="margin-top:16px"><button class="btn primary" id="settingsDone">Done</button></div>
+        </div>
+      </section>
+
+      <section class="screen" id="paused" hidden>
+        <div class="card">
+          <h2 class="title" style="font-size:30px">Paused</h2>
+          <div class="row">
+            <button class="btn primary" id="resume">Resume</button>
+            <button class="btn" id="restart">Restart map</button>
+            <button class="btn ghost" id="toMenu">Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="relic" hidden>
+        <div class="card wide">
+          <h2 class="title" style="font-size:30px">The Maw is broken</h2>
+          <p class="sub">Something washed out of its jaws. Keep one relic.</p>
+          <div class="relics" id="relicCards"></div>
+        </div>
+      </section>
+
+      <section class="screen" id="over" hidden>
+        <div class="card">
+          <h2 class="title" style="font-size:32px" id="overTitle">The reef holds</h2>
+          <p class="sub" id="overSub"></p>
+          <div class="stat">
+            <div><b id="overWave">0</b><span>Waves</span></div>
+            <div><b id="overKills">0</b><span>Driven off</span></div>
+            <div><b id="overLives">0</b><span>Lives left</span></div>
+          </div>
+          <div class="row">
+            <button class="btn primary" id="again">Play again</button>
+            <button class="btn" id="endlessBtn" hidden>Keep going (endless)</button>
+            <button class="btn ghost" id="overMenu">Menu</button>
+          </div>
+          <div class="row" style="margin-top:10px"><button class="btn ghost" id="feedback" hidden>Send feedback to the maker</button></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

@@ -10,12 +10,15 @@ export function PublishButton({
   disabledReason,
   label = "Publish to The Pod",
   small = true,
+  rollback = false,
 }: {
   gameId: string;
   buildId: string | null;
   disabledReason: string | null;
   label?: string;
   small?: boolean;
+  /** An older build than the live one: ask why before rolling back. */
+  rollback?: boolean;
 }) {
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -31,7 +34,13 @@ export function PublishButton({
         onClick={() =>
           start(async () => {
             if (!buildId) return;
-            const r = await publishGame(gameId, buildId);
+            let why: string | undefined;
+            if (rollback) {
+              const answer = window.prompt("Rolling back to an older build. Why? Followers see this in their feed.");
+              if (answer === null) return;
+              why = answer.trim() || "Rolled back to an earlier build.";
+            }
+            const r = await publishGame(gameId, buildId, why);
             if (r.error) setError(r.error);
             else if (r.pendingReview) setSent(true);
           })

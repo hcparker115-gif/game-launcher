@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#05080e" />
+  <title>Tidepool Merge · Reef Originals</title>
+</head>
+<body style="--column-ratio:.625">
+  <div id="game">
+    <div class="hud">
+      <div class="topbar column" id="topbar" hidden>
+        <span class="chip" id="score">0</span>
+        <span class="chip" id="goal" hidden></span>
+        <button class="icon-btn" id="pauseBtn" aria-label="Menu">❚❚</button>
+      </div>
+      <div class="bottombar column" id="bottombar" hidden>
+        <button class="btn" id="undo" aria-label="Undo last move">↶ Undo <span id="undoCount">0</span></button>
+        <span class="chip" id="tideChip">Tide in 8</span>
+      </div>
+      <div class="toast" id="toast" hidden></div>
+
+      <section class="screen" id="menu">
+        <div class="card">
+          <h1 class="title">Tidepool Merge</h1>
+          <p class="sub">Slide the pool. Match two pieces to grow them, from a grain of sand to the Great Lantern. Watch the tide.</p>
+          <div class="stat">
+            <div><b id="bestScore">0</b><span>Best score</span></div>
+            <div><b id="bestPiece">Sand</b><span>Best piece</span></div>
+          </div>
+          <div class="row">
+            <button class="btn primary" id="endless">Play</button>
+            <button class="btn" id="charts">Tide Charts</button>
+            <button class="btn" id="daily">Daily Pool</button>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn ghost" id="howBtn">How to play</button>
+            <button class="btn ghost" id="settingsBtn">Settings</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="how" hidden>
+        <div class="card" style="text-align:left">
+          <h2 class="title" style="font-size:30px;text-align:center">How to play</h2>
+          <p><b>Swipe</b> or use the <b>arrow keys</b>. Every piece slides as far as it can. Two matching pieces merge into the next one.</p>
+          <p><b>The tide</b> arrives every few moves on the marked row or column and shifts it one cell. A piece pushed off the edge washes ashore for half its points.</p>
+          <p><b>Barnacle rocks</b> don't move. Two merges next to one break it.</p>
+          <p><b>The crab</b> walks a row and steals small pieces. Make a merge next to it to scare it off, or tap it to shoo it (that uses a move).</p>
+          <p><b>Undo shells</b>: earn one every 500 points, hold up to two.</p>
+          <div class="row"><button class="btn primary" id="howDone">Got it</button></div>
+        </div>
+      </section>
+
+      <section class="screen" id="levels" hidden>
+        <div class="card">
+          <h2 class="title" style="font-size:30px">Tide Charts</h2>
+          <p class="sub">Build the goal piece before you run out of moves.</p>
+          <div class="levelgrid" id="levelGrid"></div>
+          <div class="row" style="margin-top:14px"><button class="btn ghost" id="levelsBack">Back</button></div>
+        </div>
+      </section>
+
+      <section class="screen" id="settings" hidden>
+        <div class="card">
+          <h2 class="title" style="font-size:30px">Settings</h2>
+          <label class="toggle">Sound <input type="checkbox" id="optSound" checked /></label>
+          <label class="toggle">Music <input type="checkbox" id="optMusic" checked /></label>
+          <label class="toggle">Reduced motion <input type="checkbox" id="optMotion" /></label>
+          <label class="toggle">Show piece names <input type="checkbox" id="optNames" /></label>
+          <div class="row" style="margin-top:16px"><button class="btn primary" id="settingsDone">Done</button></div>
+        </div>
+      </section>
+
+      <section class="screen" id="paused" hidden>
+        <div class="card">
+          <h2 class="title" style="font-size:30px">Paused</h2>
+          <div class="row">
+            <button class="btn primary" id="resume">Resume</button>
+            <button class="btn" id="restart">Restart</button>
+            <button class="btn ghost" id="toMenu">Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="over" hidden>
+        <div class="card">
+          <h2 class="title" style="font-size:32px" id="overTitle">Pool's full</h2>
+          <p class="sub" id="overSub"></p>
+          <div class="stat">
+            <div><b id="overScore">0</b><span>Score</span></div>
+            <div><b id="overPiece">Sand</b><span>Best piece</span></div>
+          </div>
+          <div class="row">
+            <button class="btn primary" id="again">Play again</button>
+            <button class="btn" id="nextLevel" hidden>Next chart</button>
+            <button class="btn ghost" id="overMenu">Menu</button>
+          </div>
+          <div class="row" style="margin-top:10px"><button class="btn ghost" id="feedback" hidden>Send feedback to the maker</button></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
